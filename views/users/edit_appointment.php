@@ -2,9 +2,10 @@
 require_once __DIR__ . '/../../config/bootstrap.php';
 require_once __DIR__ . '/../../controllers/UserController.php';
 
+require_login();
 $userController = new UserController();
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+if (app_is_post()) {
     $appointmentData = [
         'dni' => $_POST['dni'],
         'fecha_nacimiento' => $_POST['fecha_nacimiento'],

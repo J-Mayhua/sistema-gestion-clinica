@@ -1,12 +1,6 @@
 <?php
 require_once __DIR__ . '/../../config/bootstrap.php';
-require_once '../../controllers/UserController.php';
-$controller = new UserController();
-$users = $controller->getUsers();
-
-if ($users === null) {
-    $users = []; // Asegúrate de que $users sea un array si json_decode devuelve null
-}
+require_admin();
 ?>
 
 <!DOCTYPE html>

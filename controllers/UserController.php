@@ -5,13 +5,36 @@ require_once __DIR__ . '/../models/Appointment.php';
 require_once __DIR__ . '/../models/Doctor.php'; // Asegúrate de que el modelo Doctor esté incluido
 
 class UserController {
-    public function patientDashboard() {
-        app_session_start();
-    
-        if (!isset($_SESSION['usuario'])) {
-            header("Location: login_register.php");
-            exit();
+    private function appointmentBelongsToSession(array $appointment): bool
+    {
+        if (is_doctor()) {
+            return (int) ($appointment['doctor_id'] ?? 0) === current_doctor_id();
         }
+
+        if (is_patient()) {
+            return (int) ($appointment['usuario_id'] ?? 0) === current_patient_id();
+        }
+
+        return false;
+    }
+
+    private function requireAppointmentAccess($citaId): array
+    {
+        require_login();
+
+        $appointmentModel = new Appointment();
+        $appointment = $appointmentModel->getAppointmentById((int) $citaId);
+
+        if (!$appointment || !$this->appointmentBelongsToSession($appointment)) {
+            http_response_code(403);
+            exit('Acceso denegado.');
+        }
+
+        return $appointment;
+    }
+
+    public function patientDashboard() {
+        require_patient();
     
         $userModel = new User();
         $appointmentModel = new Appointment();
@@ -29,17 +52,11 @@ class UserController {
     }
     
 
-    public function requestAppointment() {
-        if (session_status() == PHP_SESSION_NONE) {
-            app_session_start();
-        }
-    
-        if (!isset($_SESSION['usuario'])) {
-            header("Location: login_register.php");
-            exit();
-        }
-    
-        if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['request_appointment'])) {
+    public function requestAppointment(): bool {
+        require_patient();
+        require_post();
+
+        if (isset($_POST['request_appointment'])) {
             $appointmentModel = new Appointment();
             $appointmentModel->dni = htmlspecialchars(strip_tags($_POST['dni']));
             $appointmentModel->fecha_nacimiento = htmlspecialchars(strip_tags($_POST['fecha_nacimiento']));
@@ -54,12 +71,16 @@ class UserController {
             if ($appointmentModel->create()) {
                 $_SESSION['message'] = "Cita solicitada exitosamente.";
                 $_SESSION['message_type'] = "success";
-            } else {
-                $_SESSION['message'] = "Error al solicitar la cita. Por favor, inténtelo de nuevo.";
-                $_SESSION['message_type'] = "error";
+                return true;
             }
+
+            $_SESSION['message'] = "Error al solicitar la cita. Por favor, inténtelo de nuevo.";
+            $_SESSION['message_type'] = "error";
         }
+
+        return false;
     }
+
     public function createUser() {
         if (isset($_POST['nombre_completo']) && isset($_POST['correo_electronico']) && isset($_POST['usuario']) && isset($_POST['contrasena'])) {
             $user = new User();
@@ -79,53 +100,73 @@ class UserController {
     }
 
     public function getUsers() {
-        $user = new User();
-        $users = $user->read();
-        echo json_encode($users);
+        require_admin();
     }
 
     public function loginUser() {
-        app_session_start();
+        require_post();
 
         if (isset($_POST['usuario']) && isset($_POST['contrasena'])) {
-            $usuario = htmlspecialchars(strip_tags($_POST['usuario']));
-            $contrasena = htmlspecialchars(strip_tags($_POST['contrasena']));
+            $usuario = trim($_POST['usuario']);
+            $contrasena = $_POST['contrasena'];
 
             $user = new User();
             $authenticatedUser = $user->login($usuario, $contrasena);
 
             if ($authenticatedUser) {
+                session_regenerate_id(true);
                 $_SESSION['usuario'] = $authenticatedUser['usuario'];
-                $_SESSION['usuario_id'] = $authenticatedUser['usuario_id'];
-                $_SESSION['usuario_nombre'] = $authenticatedUser['nombre_completo']; // Guardar el nombre del paciente
-                header("Location: ../views/users/patient_dashboard.php");
-                exit();
-            } else {
-                echo json_encode(["message" => "Inicio de sesión fallido. Credenciales inválidas."]);
+                $_SESSION['usuario_id'] = (int) $authenticatedUser['usuario_id'];
+                $_SESSION['usuario_nombre'] = $authenticatedUser['nombre_completo'];
+                redirect('views/users/patient_dashboard.php');
             }
-        } else {
-            echo json_encode(["message" => "Entrada inválida."]);
+
+            $_SESSION['message'] = "Inicio de sesión fallido. Credenciales inválidas.";
+            $_SESSION['message_type'] = "error";
+            redirect('views/users/login_register.php');
         }
+
+        $_SESSION['message'] = "Entrada inválida.";
+        $_SESSION['message_type'] = "error";
+        redirect('views/users/login_register.php');
     }
 
     public function getPatientInfo($id) {
+        require_patient();
+
+        if ((int) $id !== current_patient_id()) {
+            http_response_code(403);
+            exit('Acceso denegado.');
+        }
+
         $userModel = new User();
-        return $userModel->readById($id);
+        return $userModel->readById((int) $id);
     }
 
     public function getAppointmentsByUserId($userId) {
+        require_patient();
+
+        if ((int) $userId !== current_patient_id()) {
+            http_response_code(403);
+            exit('Acceso denegado.');
+        }
+
         $appointmentModel = new Appointment();
-        return $appointmentModel->getPatientAppointmentsByIdd($userId);
+        return $appointmentModel->getPatientAppointmentsByIdd((int) $userId);
     }
 
     public function deleteAppointment($cita_id) {
+        $this->requireAppointmentAccess($cita_id);
+
         $appointmentModel = new Appointment();
-        return $appointmentModel->delete($cita_id);
+        return $appointmentModel->delete((int) $cita_id);
     }
     
     public function updateAppointment($cita_id, $data) {
+        $this->requireAppointmentAccess($cita_id);
+
         $appointmentModel = new Appointment();
-        $currentAppointment = $appointmentModel->getAppointmentById($cita_id);
+        $currentAppointment = $appointmentModel->getAppointmentById((int) $cita_id);
     
         $appointmentModel->cita_id = $cita_id;
         $appointmentModel->dni = htmlspecialchars(strip_tags($data['dni']));
@@ -146,23 +187,30 @@ class UserController {
     }
 
     public function getAppointmentById($cita_id) {
-        $appointmentModel = new Appointment();
-        return $appointmentModel->getAppointmentById($cita_id);
+        return $this->requireAppointmentAccess($cita_id);
     }
 
     public function getPatientAppointmentsByIdd($userId) {
+        require_patient();
+
+        if ((int) $userId !== current_patient_id()) {
+            http_response_code(403);
+            exit('Acceso denegado.');
+        }
+
         $appointmentModel = new Appointment();
-        return $appointmentModel->getPatientAppointmentsByIdd($userId);
+        return $appointmentModel->getPatientAppointmentsByIdd((int) $userId);
     }
 
     public function getAppointmentByIddd($appointmentId) {
-        $appointmentModel = new Appointment();
-        return $appointmentModel->getAppointmentByIddd($appointmentId);
+        return $this->requireAppointmentAccess($appointmentId);
     }
     
     public function cancelAppointment($appointmentId) {
+        $this->requireAppointmentAccess($appointmentId);
+
         $appointmentModel = new Appointment();
-        return $appointmentModel->cancelAppointment($appointmentId);
+        return $appointmentModel->cancelAppointment((int) $appointmentId);
     }
 }
 ?>

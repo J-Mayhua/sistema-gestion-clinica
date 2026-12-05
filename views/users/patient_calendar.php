@@ -1,4 +1,8 @@
-<?php require_once __DIR__ . '/../../config/bootstrap.php'; ?>
+<?php
+require_once __DIR__ . '/../../config/bootstrap.php';
+require_patient();
+redirect('views/users/patient_dashboard.php?action=calendar');
+?>
 <!DOCTYPE html>
 <html lang="es">
 <head>

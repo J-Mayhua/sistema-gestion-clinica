@@ -13,6 +13,8 @@ class DoctorController {
     }
 
     public function createDoctor() {
+        require_admin();
+
         $doctor = new Doctor();
         $doctor->correo = htmlspecialchars(strip_tags($_POST['correo']));
         $doctor->contrasena = password_hash(htmlspecialchars(strip_tags($_POST['contrasena'])), PASSWORD_BCRYPT);
@@ -30,90 +32,119 @@ class DoctorController {
     }
 
     public function getDoctors() {
+        require_login();
+
         return $this->doctorModel->read();
     }
 
     public function loginDoctor() {
+        require_post();
+
         $message = '';
     
-        if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['correo']) && isset($_POST['contrasena'])) {
+        if (isset($_POST['correo']) && isset($_POST['contrasena'])) {
             $doctor = new Doctor();
-            $doctor->correo = htmlspecialchars(strip_tags($_POST['correo']));
+            $doctor->correo = trim($_POST['correo']);
             $doctor->contrasena = $_POST['contrasena'];
     
             $result = $doctor->login();
     
             if ($result) {
-                if (password_verify($doctor->contrasena, $result['contrasena'])) {
-                    app_session_start();
-                    $_SESSION['doctor_id'] = $result['doctor_id'];
-                    $_SESSION['doctor_name'] = $result['nombres'];
-                    header("Location: ../views/doctor/dashboard.php");
-                    exit();
-                } else {
-                    $message = "Contraseña incorrecta";
-                }
-            } else {
-                $message = "Correo electrónico incorrecto";
+                session_regenerate_id(true);
+                $_SESSION['doctor_id'] = (int) $result['doctor_id'];
+                $_SESSION['doctor_name'] = $result['nombres'];
+                redirect('views/doctor/dashboard.php');
             }
+
+            $message = "Correo electrónico o contraseña incorrectos";
         }
     
         // Incluir la vista con el mensaje
-        include '../views/doctor/login.php';
+        include __DIR__ . '/../views/doctor/login.php';
     }
     public function dashboard() {
-        if (!isset($_SESSION['doctor_id'])) {
-            return ["success" => false, "message" => "Not logged in."];
-        }
+        require_doctor();
 
-        $doctor_id = $_SESSION['doctor_id'];
+        $doctor_id = current_doctor_id();
         $appointments = $this->appointmentModel->getDoctorAppointments($doctor_id);
         return ["success" => true, "appointments" => $appointments];
     }
 
-    public function updateCalendar() {
-        if (!isset($_SESSION['doctor_id'])) {
-            return ["success" => false, "message" => "Not logged in."];
+    public function updateCalendar($calendarData = null) {
+        require_doctor();
+        require_post();
+
+        $calendarData = $calendarData ?? ($_POST['calendar_data'] ?? null);
+
+        if (is_array($calendarData) && $this->doctorModel->updateCalendar($calendarData)) {
+            return ["success" => true, "message" => "Calendario actualizado."];
         }
 
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $calendar_data = $_POST['calendar_data'];
-            if ($this->doctorModel->updateCalendar($calendar_data)) {
-                return ["success" => true, "message" => "Calendar updated successfully."];
-            } else {
-                return ["success" => false, "message" => "Calendar could not be updated."];
-            }
-        } else {
-            return ["success" => false, "message" => "Invalid request method."];
-        }
+        return ["success" => false, "message" => "No se pudo actualizar el calendario."];
     }
 
     public function getAppointmentById($appointmentId) {
-        return $this->appointmentModel->getAppointmentByIddd($appointmentId);
+        require_doctor();
+
+        $appointment = $this->appointmentModel->getAppointmentByIddd($appointmentId);
+
+        if (!$appointment || (int) $appointment['doctor_id'] !== current_doctor_id()) {
+            http_response_code(403);
+            exit('Acceso denegado.');
+        }
+
+        return $appointment;
     }
 
     public function getAppointmentsByDoctorId($doctorId) {
-        return $this->appointmentModel->getDoctorAppointments($doctorId);
+        require_doctor();
+
+        if ((int) $doctorId !== current_doctor_id()) {
+            http_response_code(403);
+            exit('Acceso denegado.');
+        }
+
+        return $this->appointmentModel->getDoctorAppointments((int) $doctorId);
+    }
+
+    public function getPatients() {
+        require_doctor();
+
+        $this->doctorModel->doctor_id = current_doctor_id();
+        return $this->doctorModel->getPatients();
     }
 
     public function updateAppointmentStatus($appointmentId, $status) {
+        require_doctor();
+
+        $appointment = $this->appointmentModel->getAppointmentByIddd($appointmentId);
+
+        if (!$appointment || (int) $appointment['doctor_id'] !== current_doctor_id()) {
+            http_response_code(403);
+            exit('Acceso denegado.');
+        }
+
         try {
             if ($status === 'Cancelada') {
-                return $this->appointmentModel->cancelAppointment($appointmentId);
-            } else {
-                return $this->appointmentModel->updateStatus($appointmentId, $status);
+                return $this->appointmentModel->cancelAppointment((int) $appointmentId);
             }
+
+            return $this->appointmentModel->updateStatus((int) $appointmentId, $status);
         } catch (Exception $e) {
-            error_log("Exception when updating appointment status: " . $e->getMessage());
+            error_log("Error al actualizar estado de cita: " . $e->getMessage());
             return false;
         }
     }
 
     public function getDoctorById($doctorId) {
-        return $this->doctorModel->getDoctorById($doctorId);
+        require_login();
+
+        return $this->doctorModel->getDoctorById((int) $doctorId);
     }
 
     public function createAppointment($appointmentData) {
+        require_doctor();
+
         $this->appointmentModel->dni = $appointmentData['dni'];
         $this->appointmentModel->fecha_nacimiento = $appointmentData['fecha_nacimiento'];
         $this->appointmentModel->sexo = $appointmentData['sexo'];
@@ -121,16 +152,25 @@ class DoctorController {
         $this->appointmentModel->telefono = $appointmentData['telefono'];
         $this->appointmentModel->especialidad = $appointmentData['especialidad'];
         $this->appointmentModel->usuario_id = $appointmentData['usuario_id'];
-        $this->appointmentModel->doctor_id = $appointmentData['doctor_id'];
+        $this->appointmentModel->doctor_id = current_doctor_id();
 
         if ($this->appointmentModel->create()) {
-            return ["success" => true, "message" => "Appointment created successfully."];
-        } else {
-            return ["success" => false, "message" => "Failed to create appointment."];
+            return ["success" => true, "message" => "Cita creada correctamente."];
         }
+
+        return ["success" => false, "message" => "No se pudo crear la cita."];
     }
 
     public function updateAppointment($appointmentData) {
+        require_doctor();
+
+        $appointment = $this->appointmentModel->getAppointmentById($appointmentData['cita_id']);
+
+        if (!$appointment || (int) $appointment['doctor_id'] !== current_doctor_id()) {
+            http_response_code(403);
+            exit('Acceso denegado.');
+        }
+
         $this->appointmentModel->cita_id = $appointmentData['cita_id'];
         $this->appointmentModel->dni = $appointmentData['dni'];
         $this->appointmentModel->fecha_nacimiento = $appointmentData['fecha_nacimiento'];
@@ -138,51 +178,43 @@ class DoctorController {
         $this->appointmentModel->direccion = $appointmentData['direccion'];
         $this->appointmentModel->telefono = $appointmentData['telefono'];
         $this->appointmentModel->especialidad = $appointmentData['especialidad'];
-        $this->appointmentModel->doctor_id = $appointmentData['doctor_id'];
+        $this->appointmentModel->doctor_id = current_doctor_id();
+        $this->appointmentModel->insertar_nombre = $appointment['insertar_nombre'];
+        $this->appointmentModel->estado = $appointment['estado'];
 
         if ($this->appointmentModel->update()) {
-            return ["success" => true, "message" => "Appointment updated successfully."];
-        } else {
-            return ["success" => false, "message" => "Failed to update appointment."];
+            return ["success" => true, "message" => "Cita actualizada correctamente."];
         }
+
+        return ["success" => false, "message" => "No se pudo actualizar la cita."];
     }
 
     public function deleteAppointment($appointmentId) {
-        if ($this->appointmentModel->delete($appointmentId)) {
-            return ["success" => true, "message" => "Appointment deleted successfully."];
-        } else {
-            return ["success" => false, "message" => "Failed to delete appointment."];
+        require_doctor();
+
+        $appointment = $this->appointmentModel->getAppointmentById($appointmentId);
+
+        if (!$appointment || (int) $appointment['doctor_id'] !== current_doctor_id()) {
+            http_response_code(403);
+            exit('Acceso denegado.');
         }
+
+        if ($this->appointmentModel->delete((int) $appointmentId)) {
+            return ["success" => true, "message" => "Cita eliminada correctamente."];
+        }
+
+        return ["success" => false, "message" => "No se pudo eliminar la cita."];
     }
     public function addPatient() {
-        if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-            $dni = $_POST['dni'];
-            $nombre = $_POST['nombre'];
-            $fecha_nacimiento = $_POST['fecha_nacimiento'];
-            $sexo = $_POST['sexo'];
-            $direccion = $_POST['direccion'];
-            $telefono = $_POST['telefono'];
-            $especialidad = $_POST['especialidad'];
-    
-            $appointment = new Appointment();
-            $appointment->dni = $dni;
-            $appointment->nombre = $nombre;
-            $appointment->fecha_nacimiento = $fecha_nacimiento;
-            $appointment->sexo = $sexo;
-            $appointment->direccion = $direccion;
-            $appointment->telefono = $telefono;
-            $appointment->especialidad = $especialidad;
-            $appointment->insertar_nombre = $nombre;
-    
-            if ($appointment->create()) {
-                echo "Paciente agregado con éxito.";
-            } else {
-                echo "Error al agregar paciente.";
-            }
-        } else {
-            // Mostrar el formulario
-            include 'views/users/add_patient.php';
+        require_doctor();
+
+        if (app_is_post()) {
+            $_SESSION['message'] = "La creación directa de pacientes requiere un correo y usuario. Usa el registro público.";
+            $_SESSION['message_type'] = "error";
+            redirect('views/doctor/dashboard.php');
         }
+
+        include __DIR__ . '/../views/doctor/add_patient.php';
     }
     
 }

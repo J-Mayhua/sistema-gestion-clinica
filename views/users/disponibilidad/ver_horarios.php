@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/../../../config/bootstrap.php';
 // views/users/disponibilidad/ver_horario.php - Vista para PACIENTES
-app_session_start();
+require_patient();
 
 // Incluir el modelo directamente
 if (!class_exists('Disponibilidad')) {

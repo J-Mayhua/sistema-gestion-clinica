@@ -2,13 +2,17 @@
 require_once __DIR__ . '/../../config/bootstrap.php';
 require_once __DIR__ . '/../../controllers/UserController.php';
 
-if (isset($_GET['id'])) {
+require_login();
+require_post();
+
+$destino = is_doctor()
+    ? 'views/users/patient_appointments.php'
+    : 'views/users/patient_appointment_history.php';
+
+if (isset($_POST['id'])) {
     $userController = new UserController();
-    if ($userController->deleteAppointment($_GET['id'])) {
-        header("Location: patient_appointments.php?message=Cita eliminada con éxito");
-    } else {
-        header("Location: patient_appointments.php?message=Error al eliminar la cita");
-    }
-} else {
-    header("Location: patient_appointments.php?message=ID de cita no proporcionado");
+    $ok = $userController->deleteAppointment((int) $_POST['id']);
+    redirect($destino . ($ok ? '?message=Cita eliminada' : '?message=Error al eliminar la cita'));
 }
+
+redirect($destino . '?message=ID de cita no proporcionado');

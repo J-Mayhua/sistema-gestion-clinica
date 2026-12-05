@@ -1,11 +1,7 @@
 <?php
 require_once __DIR__ . '/../../config/bootstrap.php';
-app_session_start();
-
-if (!isset($_SESSION['doctor_id'])) {
-    echo json_encode(["success" => false, "message" => "No autorizado"]);
-    exit();
-}
+require_doctor();
+require_post();
 
 require_once __DIR__ . '/../../controllers/DoctorController.php';
 

@@ -1,10 +1,7 @@
 <?php
 require_once __DIR__ . '/../../../config/bootstrap.php';
 
-if (!isset($_SESSION['doctor_id'])) {
-    header("Location: login.php");
-    exit();
-}
+require_doctor();
 $doctor_name = $_SESSION['doctor_name'];
 ?>
 <!DOCTYPE html>

@@ -13,13 +13,9 @@ class DisponibilidadController {
 
     // Mostrar formulario
     public function index() {
-        app_session_start();
-        if (!isset($_SESSION['doctor_id'])) {
-            header("Location: /clinica1/views/doctor/login.php");
-            exit();
-        }
+        require_doctor();
 
-        $doctor_id = $_SESSION['doctor_id'];
+        $doctor_id = current_doctor_id();
         $horarios = $this->model->getByDoctorId($doctor_id);
 
         include __DIR__ . '/../views/doctor/disponibilidad/index.php';
@@ -27,13 +23,8 @@ class DisponibilidadController {
 
     // Guardar horario
     public function guardar() {
-        header('Content-Type: application/json');
-        app_session_start();
-        
-        if (!isset($_SESSION['doctor_id'])) {
-            echo json_encode(["success" => false, "message" => "No autorizado"]);
-            exit();
-        }
+        require_doctor();
+        require_post();
 
         // Validar datos requeridos
         if (!isset($_POST['fecha']) || empty($_POST['fecha'])) {
@@ -81,13 +72,9 @@ class DisponibilidadController {
 
     // Devolver solo la lista de horarios (para AJAX) - Vista del DOCTOR
     public function obtenerHorariosHtml() {
-        app_session_start();
-        if (!isset($_SESSION['doctor_id'])) {
-            echo '<div class="empty-state"><p>❌ No autorizado.</p></div>';
-            return;
-        }
+        require_doctor();
 
-        $doctor_id = $_SESSION['doctor_id'];
+        $doctor_id = current_doctor_id();
         $horarios = $this->model->getByDoctorId($doctor_id);
 
         if (!empty($horarios)) {
@@ -140,27 +127,25 @@ class DisponibilidadController {
 
     // NUEVA FUNCIÓN: Cambiar estado
     public function cambiarEstado() {
-        header('Content-Type: application/json');
-        app_session_start();
-        
-        if (!isset($_SESSION['doctor_id'])) {
-            echo json_encode(["success" => false, "message" => "No autorizado"]);
-            exit();
-        }
+        require_doctor();
+        require_post();
 
         if (!isset($_POST['disponibilidad_id']) || !isset($_POST['estado'])) {
-            echo json_encode(["success" => false, "message" => "Datos incompletos"]);
-            exit();
+            json_response(["success" => false, "message" => "Datos incompletos"], 422);
         }
 
-        $disponibilidad_id = $_POST['disponibilidad_id'];
+        $disponibilidad_id = (int) $_POST['disponibilidad_id'];
         $estado = $_POST['estado'];
+        $horario = $this->model->getById($disponibilidad_id);
+
+        if (!$horario || (int) $horario['doctor_id'] !== current_doctor_id()) {
+            json_response(["success" => false, "message" => "No autorizado"], 403);
+        }
         
         // Validar que el estado sea válido
         $estadosValidos = ['libre', 'ocupado', 'cita'];
-        if (!in_array($estado, $estadosValidos)) {
-            echo json_encode(["success" => false, "message" => "Estado no válido"]);
-            exit();
+        if (!in_array($estado, $estadosValidos, true)) {
+            json_response(["success" => false, "message" => "Estado no válido"], 422);
         }
 
         if ($this->model->actualizarEstado($disponibilidad_id, $estado)) {
@@ -178,21 +163,15 @@ class DisponibilidadController {
 
     // Eliminar horario
     public function eliminar() {
-        header('Content-Type: application/json');
-        app_session_start();
-        
-        if (!isset($_SESSION['doctor_id'])) {
-            echo json_encode(["success" => false, "message" => "No autorizado"]);
-            exit();
-        }
+        require_doctor();
+        require_post();
 
         if (!isset($_POST['disponibilidad_id'])) {
-            echo json_encode(["success" => false, "message" => "ID de horario no válido"]);
-            exit();
+            json_response(["success" => false, "message" => "ID de horario no válido"], 422);
         }
 
-        $disponibilidad_id = $_POST['disponibilidad_id'];
-        $doctor_id = $_SESSION['doctor_id'];
+        $disponibilidad_id = (int) $_POST['disponibilidad_id'];
+        $doctor_id = current_doctor_id();
 
         if ($this->model->eliminar($disponibilidad_id, $doctor_id)) {
             echo json_encode(["success" => true, "message" => "Horario eliminado exitosamente"]);
@@ -204,8 +183,10 @@ class DisponibilidadController {
 
     // Para que los pacientes puedan ver horarios disponibles
     public function verDisponibles() {
+        require_patient();
+
         $horarios = $this->model->getDisponiblesParaPacientes();
-        include __DIR__ . '/../views/paciente/horarios_disponibles.php';
+        include __DIR__ . '/../views/users/disponibilidad/ver_horarios.php';
     }
 }
 

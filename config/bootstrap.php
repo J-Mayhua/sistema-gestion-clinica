@@ -222,6 +222,13 @@ function is_doctor(): bool
     return current_doctor_id() !== null;
 }
 
+function require_login(): void
+{
+    if (!is_patient() && !is_doctor()) {
+        redirect('views/users/login_register.php');
+    }
+}
+
 function require_patient(): void
 {
     if (!is_patient()) {

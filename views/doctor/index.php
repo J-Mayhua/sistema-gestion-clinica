@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../../config/bootstrap.php';
+require_doctor();
 require_once '../../controllers/DoctorController.php';
 $controller = new DoctorController();
 $doctors = $controller->getDoctors(); // Obtener datos como array

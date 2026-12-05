@@ -1,67 +1,75 @@
 <?php
 require_once __DIR__ . '/../config/bootstrap.php';
 require_once __DIR__ . '/../autoload.php';
-$controller = isset($_GET['controller']) ? $_GET['controller'] : null;
-$action = isset($_GET['action']) ? $_GET['action'] : null;
+
+$controller = $_GET['controller'] ?? null;
+$action = $_GET['action'] ?? null;
 
 switch ($controller) {
     case 'doctor':
-        require_once '../controllers/DoctorController.php';
-        $controller = new DoctorController();
+        require_once __DIR__ . '/../controllers/DoctorController.php';
+        $doctorController = new DoctorController();
+
         switch ($action) {
-            case 'create':
-                $controller->createDoctor();
-                break;
             case 'login':
-                $controller->loginDoctor();
+                $doctorController->loginDoctor();
                 break;
             case 'getPatients':
-                echo json_encode($controller->getPatients());
+                require_doctor();
+                json_response(['success' => true, 'patients' => $doctorController->getPatients()]);
                 break;
             case 'updateCalendar':
-                $calendar_data = json_decode(file_get_contents('php://input'), true);
-                $controller->updateCalendar($calendar_data);
+                require_doctor();
+                $calendarData = json_decode(file_get_contents('php://input'), true);
+                json_response($doctorController->updateCalendar($calendarData));
                 break;
+            case 'create':
             default:
-                $controller->getDoctors();
-                break;
+                http_response_code(404);
+                exit('Recurso no disponible.');
         }
         break;
+
     case 'user':
-        require_once '../controllers/UserController.php';
-        $controller = new UserController();
+        require_once __DIR__ . '/../controllers/UserController.php';
+        $userController = new UserController();
+
         switch ($action) {
             case 'create':
-                $controller->createUser();
+                $userController->createUser();
                 break;
             case 'login':
-                $controller->loginUser();
+                $userController->loginUser();
                 break;
             case 'index':
-                $controller->getUsers();
-                break;
             default:
-                echo "Invalid action for user.";
-                break;
+                http_response_code(404);
+                exit('Recurso no disponible.');
         }
         break;
+
     case 'appointment':
-        require_once '../controllers/AppointmentController.php';
-        $controller = new AppointmentController();
+        require_once __DIR__ . '/../controllers/AppointmentController.php';
+        $appointmentController = new AppointmentController();
+
         switch ($action) {
             case 'create':
-                $controller->createAppointment();
+                $appointmentController->createAppointment();
                 break;
             case 'index':
-                $controller->getAppointments();
+                require_doctor();
+                json_response([
+                    'success' => true,
+                    'appointments' => $appointmentController->getDoctorAppointments(current_doctor_id()),
+                ]);
                 break;
             default:
-                echo "Invalid action for appointment.";
-                break;
+                http_response_code(404);
+                exit('Recurso no disponible.');
         }
         break;
+
     default:
-        echo "Invalid controller.";
-        break;
+        http_response_code(404);
+        exit('Recurso no disponible.');
 }
-?>

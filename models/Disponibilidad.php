@@ -33,6 +33,14 @@ class Disponibilidad {
         ]);
     }
 
+    // Obtener un horario por su ID
+    public function getById($disponibilidad_id) {
+        $query = "SELECT * FROM " . $this->table . " WHERE disponibilidad_id = ? LIMIT 1";
+        $stmt = $this->conn->prepare($query);
+        $stmt->execute([(int) $disponibilidad_id]);
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+
     // Obtener horarios por doctor
     public function getByDoctorId($doctor_id) {
         $query = "SELECT * FROM " . $this->table . " WHERE doctor_id = ? ORDER BY fecha ASC, hora_inicio ASC";
