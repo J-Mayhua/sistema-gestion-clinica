@@ -590,40 +590,33 @@ Si ocurre un breach o incidente:
 ```env
 # .env (NO committerear a Git)
 DB_HOST=localhost
-DB_NAME=clinica
+DB_PORT=3306
 DB_USER=clinica_app
-DB_PASS=XyZ9@9#kL2mNoPq$
-ADMIN_EMAIL=admin@clinica.com
-SMTP_PASS=Tu_Gmail_App_Password
-API_KEY=sk-proj-xxxxxxxxxxxx
+DB_PASSWORD=change-me
+DB_NAME=clinica
+DB_SSL=false
+DB_SSL_CA=./ca.pem
+APP_DEBUG=false
+APP_URL=http://localhost/sistema-gestion-clinica
 ```
 
 **Cargar en config/conexion.php:**
 ```php
 <?php
-// Cargar .env
-if (file_exists(__DIR__ . '/../.env')) {
-    $env = parse_ini_file(__DIR__ . '/../.env');
-    define('DB_HOST', $env['DB_HOST']);
-    define('DB_NAME', $env['DB_NAME']);
-    define('DB_USER', $env['DB_USER']);
-    define('DB_PASS', $env['DB_PASS']);
-}
-
-class Conexion {
-    private $host = DB_HOST;
-    private $db = DB_NAME;
-    private $user = DB_USER;
-    private $password = DB_PASS;
-    // ...
-}
+// config/conexion.php lee .env y usa PDO con SSL opcional.
+// Claves: DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_NAME,
+//        DB_SSL y DB_SSL_CA.
 ```
 
 **En .gitignore:**
 ```
 .env
 .env.local
-config/conexion.php (si contiene credenciales)
+*.pem
+*.sql
+!database/schema.sql
+!database/seed_demo.sql
+!database/migrations/*.sql
 logs/
 ```
 
