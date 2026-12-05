@@ -5,6 +5,9 @@
 .env.local
 .env.*.local
 .env.php
+*.pem
+*.crt
+*.key
 
 # IDE and Editor files
 .vscode/
@@ -41,14 +44,15 @@ logs/
 *.bak
 *.tmp
 
-# Database backups and dumps
+# Database backups and dumps (nunca subir volcados con datos reales)
 *.sql
-!BASE DE DATOS/base_de_datos.sql
+!database/schema.sql
+!database/seed_demo.sql
 db_backup/
 SQL/
 
 # Configuration files (contain credentials)
-config/conexion.php
+config/database.php
 
 # Build and dist folders
 build/

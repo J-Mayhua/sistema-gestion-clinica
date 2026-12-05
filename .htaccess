@@ -1,0 +1,21 @@
+# Seguridad básica para Apache
+<IfModule mod_autoindex.c>
+    Options -Indexes
+</IfModule>
+
+# Bloquear acceso web a archivos sensibles
+<FilesMatch "(^\.env.*|\.pem$|\.crt$|\.key$|\.sql$|composer\.(json|lock)$|\.git.*)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Bloquear acceso directo a carpetas internas
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(?:config|models|database)/ - [F,L]
+</IfModule>
