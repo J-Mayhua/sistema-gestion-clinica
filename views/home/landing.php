@@ -164,7 +164,7 @@ require_once __DIR__ . '/../partials/icons.php';
     </section>
 </main>
 
-<?php $whatsapp = '51999999999'; // CAMBIA por tu número: 51 + 9 dígitos, sin espacios ?>
+<?php $whatsapp = '925758041'; // CAMBIA por tu número: 51 + 9 dígitos, sin espacios ?>
 <a class="hd-whatsapp" href="https://wa.me/<?= e($whatsapp) ?>?text=<?= rawurlencode('Hola, quisiera información para una cita.') ?>" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z"/></svg>
     <span>WhatsApp</span>
