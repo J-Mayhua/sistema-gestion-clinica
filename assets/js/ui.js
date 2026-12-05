@@ -187,6 +187,18 @@
 
             var activeTab = document.querySelector("[data-auth-tab].is-active") || tabs[0];
             activateTab(activeTab.getAttribute("data-auth-tab"), false);
+
+            document.querySelectorAll("[data-auth-switch]").forEach(function (button) {
+                button.addEventListener("click", function () {
+                    var name = button.getAttribute("data-auth-switch");
+                    var target = document.querySelector('[data-auth-tab="' + name + '"]');
+
+                    if (target) {
+                        activateTab(name, true);
+                        target.focus();
+                    }
+                });
+            });
         }
 
         document.querySelectorAll("[data-toggle-password]").forEach(function (button) {
