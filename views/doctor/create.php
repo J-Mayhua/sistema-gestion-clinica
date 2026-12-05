@@ -10,6 +10,7 @@ require_admin();
 <body>
     <h1>Crear Doctor</h1>
     <form action="../../public/index.php?controller=doctor&action=create" method="POST">
+        <?= csrf_field() ?>
         <label for="correo">Correo:</label>
         <input type="email" name="correo" required><br>
 

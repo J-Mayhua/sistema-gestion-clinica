@@ -359,8 +359,8 @@ foreach ($horarios as $horario) {
                                             </div>
                                         </div>
 
-                                        <button class="btn-agendar" onclick="agendarCita(<?php echo $horario['disponibilidad_id']; ?>)">
-                                          <a href="patient_request_form.php?disponibilidad_id=<?php echo $horario['disponibilidad_id']; ?>" class="btn-agendar">
+                                        <button class="btn-agendar" onclick="agendarCita(<?= (int) $horario['disponibilidad_id'] ?>)">
+                                          <a href="patient_request_form.php?disponibilidad_id=<?= (int) $horario['disponibilidad_id'] ?>" class="btn-agendar">
     <i class="fas fa-calendar-plus"></i> Agendar Cita
 </a>
 
@@ -446,13 +446,13 @@ foreach ($horarios as $horario) {
                         <?php foreach ($horarios as $h): ?>
                             {
                                 title: 'Disponible - Dr. <?= htmlspecialchars(trim($h['doctor_nombres'] . ' ' . $h['doctor_apellidos'])) ?>',
-                                start: '<?= $h['fecha'] ?>T<?= $h['hora_inicio'] ?>',
-                                end: '<?= $h['fecha'] ?>T<?= $h['hora_fin'] ?>',
+                                start: '<?= e($h['fecha']) ?>T<?= e($h['hora_inicio']) ?>',
+                                end: '<?= e($h['fecha']) ?>T<?= e($h['hora_fin']) ?>',
                                 backgroundColor: '#28a745',
                                 borderColor: '#28a745',
                                 textColor: 'white',
                                 extendedProps: {
-                                    disponibilidad_id: <?= $h['disponibilidad_id'] ?>,
+                                    disponibilidad_id: <?= (int) $h['disponibilidad_id'] ?>,
                                     doctor: 'Dr. <?= htmlspecialchars(trim($h['doctor_nombres'] . ' ' . $h['doctor_apellidos'])) ?>',
                                     especialidad: '<?= htmlspecialchars($h['especialidad']) ?>'
                                 }

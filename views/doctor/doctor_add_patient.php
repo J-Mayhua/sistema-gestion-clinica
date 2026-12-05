@@ -24,6 +24,7 @@ require_doctor();
     <main>
         <h2>Formulario de Registro de Paciente</h2>
         <form action="doctor_process_add_patient.php" method="post">
+            <?= csrf_field() ?>
             <label for="nombre">Nombre:</label>
             <input type="text" id="nombre" name="nombre" required>
 

@@ -42,6 +42,7 @@ if (isset($_SESSION['usuario'])) {
         <div class="contenedor__login-register">
             <!--Login-->
             <form action="../../public/index.php?controller=user&action=login" method="POST" class="formulario__login">
+                <?= csrf_field() ?>
                 <h2>Iniciar Sesión</h2>
                 <input type="text" placeholder="Usuario" name="usuario" required>
                 <input type="password" placeholder="Contraseña" name="contrasena" required>
@@ -50,6 +51,7 @@ if (isset($_SESSION['usuario'])) {
 
             <!--Register-->
             <form action="../../public/index.php?controller=user&action=create" method="POST" class="formulario__register">
+                <?= csrf_field() ?>
                 <h2>Regístrarse</h2>
                 <input type="text" placeholder="Nombre completo" name="nombre_completo" required>
                 <input type="email" placeholder="Correo Electrónico" name="correo_electronico" required>

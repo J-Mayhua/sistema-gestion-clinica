@@ -55,6 +55,7 @@ class UserController {
     public function requestAppointment(): bool {
         require_patient();
         require_post();
+        csrf_require();
 
         if (isset($_POST['request_appointment'])) {
             $appointmentModel = new Appointment();
@@ -82,6 +83,9 @@ class UserController {
     }
 
     public function createUser() {
+        require_post();
+        csrf_require();
+
         if (isset($_POST['nombre_completo']) && isset($_POST['correo_electronico']) && isset($_POST['usuario']) && isset($_POST['contrasena'])) {
             $user = new User();
             $user->nombre_completo = htmlspecialchars(strip_tags($_POST['nombre_completo']));
@@ -105,6 +109,7 @@ class UserController {
 
     public function loginUser() {
         require_post();
+        csrf_require();
 
         if (isset($_POST['usuario']) && isset($_POST['contrasena'])) {
             $usuario = trim($_POST['usuario']);

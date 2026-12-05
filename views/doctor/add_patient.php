@@ -121,6 +121,7 @@ require_doctor();
     <main>
         <h2>Agregar Nuevo Paciente</h2>
         <form action="add_patient.php" method="post">
+            <?= csrf_field() ?>
             <label for="dni">DNI:</label>
             <input type="text" id="dni" name="dni" required>
             

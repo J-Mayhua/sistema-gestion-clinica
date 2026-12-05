@@ -61,9 +61,10 @@ if (isset($_SESSION['message'])) {
         <a href="patient_appointment_history.php" class="action-button">MIS CITAS</a>
     </div>
     <form action="store_cita.php" method="post" class="appointment-form">
+        <?= csrf_field() ?>
         <h2>Formulario de Solicitud de Cita</h2>
         <?php if ($message): ?>
-            <div class="message <?= $messageType ?>">
+            <div class="message <?= e($messageType) ?>">
                 <?= htmlspecialchars($message) ?>
             </div>
         <?php endif; ?>

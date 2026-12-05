@@ -7,6 +7,7 @@
 <body>
     <h1>Crear Usuario</h1>
     <form action="../../public/index.php?controller=user&action=create" method="POST">
+        <?= csrf_field() ?>
         <label for="nombre_completo">Nombre Completo:</label>
         <input type="text" name="nombre_completo" required><br>
 

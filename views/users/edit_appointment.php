@@ -6,6 +6,8 @@ require_login();
 $userController = new UserController();
 
 if (app_is_post()) {
+    csrf_require();
+
     $appointmentData = [
         'dni' => $_POST['dni'],
         'fecha_nacimiento' => $_POST['fecha_nacimiento'],
@@ -142,7 +144,8 @@ if (app_is_post()) {
             <p class="error"><?php echo htmlspecialchars($error); ?></p>
         <?php endif; ?>
         <form method="POST">
-            <input type="hidden" name="cita_id" value="<?php echo htmlspecialchars($appointment['cita_id']); ?>">
+            <?= csrf_field() ?>
+            <input type="hidden" name="cita_id" value="<?= e($appointment['cita_id']) ?>">
             <label for="nombre_paciente">Nombre del Paciente:</label>
             <input type="text" id="nombre_paciente" name="nombre_paciente" value="<?php echo htmlspecialchars($appointment['insertar_nombre']); ?>" readonly>
             <label for="dni">DNI:</label>

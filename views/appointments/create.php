@@ -10,6 +10,7 @@ require_doctor();
 <body>
     <h1>Crear Cita</h1>
     <form action="../../public/index.php?controller=appointment&action=create" method="POST">
+        <?= csrf_field() ?>
         <label for="dni">DNI:</label>
         <input type="text" name="dni" required><br>
 

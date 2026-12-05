@@ -1,32 +1,23 @@
 <?php
 require_once __DIR__ . '/../../config/bootstrap.php';
 require_patient();
+require_post();
+csrf_require();
 
 require_once __DIR__ . '/../../controllers/UserController.php';
 
 $userController = new UserController();
 
-if (!isset($_GET['id'])) {
-    header("Location: patient_appointment_history.php");
-    exit();
+if (!isset($_POST['id'])) {
+    redirect('views/users/patient_appointment_history.php');
 }
 
-$appointment = $userController->getAppointmentByIddd($_GET['id']);
+$appointment = $userController->getAppointmentByIddd((int) $_POST['id']);
+$result = $userController->cancelAppointment((int) $_POST['id']);
 
-// Verifica que la cita pertenezca al usuario actual
-if ($appointment['usuario_id'] != $_SESSION['usuario_id']) {
-    header("Location: patient_appointment_history.php");
-    exit();
-}
-
-// Aquí iría la lógica para cancelar la cita
-$result = $userController->cancelAppointment($_GET['id']);
-
-if ($result) {
-    $message = "Cita cancelada exitosamente.";
-} else {
-    $message = "Error al cancelar la cita.";
-}
+$message = $result
+    ? "Cita cancelada exitosamente."
+    : "Error al cancelar la cita.";
 ?>
 
 <!DOCTYPE html>
@@ -43,7 +34,7 @@ if ($result) {
     </header>
     <main>
         <section>
-            <h2><?php echo $message; ?></h2>
+            <h2><?= e($message) ?></h2>
             <a href="patient_appointment_history.php">Volver al Historial de Citas</a>
         </section>
     </main>

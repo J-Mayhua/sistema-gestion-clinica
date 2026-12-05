@@ -106,6 +106,7 @@
                 <div class="message"><?php echo htmlspecialchars($message); ?></div>
             <?php endif; ?>
             <form action="../../public/index.php?controller=doctor&action=login" method="POST">
+                <?= csrf_field() ?>
                 <div class="input-container">
                     <i class="fas fa-user icon"></i>
                     <input type="email" name="correo" placeholder="Correo" required>

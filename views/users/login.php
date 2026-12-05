@@ -6,7 +6,8 @@
 </head>
 <body>
     <h1>User Login</h1>
-    <form action="../../public/index.php?controller=user&action=loginUser" method="POST">
+    <form action="../../public/index.php?controller=user&action=login" method="POST">
+    <?= csrf_field() ?>
     <label for="usuario">Usuario:</label>
     <input type="text" id="usuario" name="usuario" required><br>
     <label for="contrasena">Contraseña:</label>

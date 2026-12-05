@@ -130,7 +130,11 @@ if ($appointment['usuario_id'] != $_SESSION['usuario_id']) {
             <p><strong>Teléfono:</strong> <?php echo htmlspecialchars($appointment['telefono']); ?></p>
 
             <?php if (($appointment['estado'] ?? 'Pendiente') == 'Pendiente'): ?>
-                <a href="cancel_appointment.php?id=<?php echo $appointment['cita_id']; ?>" onclick="return confirm('¿Estás seguro de que quieres cancelar esta cita?');" class="cancel">Cancelar Cita</a>
+                <form action="cancel_appointment.php" method="post" onsubmit="return confirm('¿Estás seguro de que quieres cancelar esta cita?');">
+                    <?= csrf_field() ?>
+                    <input type="hidden" name="id" value="<?= e($appointment['cita_id']) ?>">
+                    <button type="submit" class="cancel">Cancelar Cita</button>
+                </form>
             <?php endif; ?>
 
             <a href="patient_appointment_history.php">Volver al Historial de Citas</a>

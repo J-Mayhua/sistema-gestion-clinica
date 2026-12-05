@@ -67,17 +67,23 @@ $appointments = $doctorController->getAppointmentsByDoctorId($doctor_id);
                                 <td><?php echo htmlspecialchars($appointment['fecha_creacion']); ?></td>
                                 <td>
                                     <form action="update_appointment_status.php" method="post">
-                                        <input type="hidden" name="appointment_id" value="<?php echo htmlspecialchars($appointment['cita_id']); ?>">
-                                        <select name="status" onchange="updateAppointmentStatus(this, <?php echo htmlspecialchars($appointment['cita_id']); ?>)">
-                                            <option value="Pendiente" <?php echo ($appointment['estado'] == 'Pendiente') ? 'selected' : ''; ?>>Pendiente</option>
-                                            <option value="Confirmada" <?php echo ($appointment['estado'] == 'Confirmada') ? 'selected' : ''; ?>>Confirmada</option>
-                                            <option value="Cancelada" <?php echo ($appointment['estado'] == 'Cancelada') ? 'selected' : ''; ?>>Cancelada</option>
+                                        <?= csrf_field() ?>
+                                        <input type="hidden" name="appointment_id" value="<?= e($appointment['cita_id']) ?>">
+                                        <select name="status" onchange="updateAppointmentStatus(this, <?= (int) $appointment['cita_id'] ?>)">
+                                            <option value="Pendiente" <?= $appointment['estado'] === 'Pendiente' ? 'selected' : '' ?>>Pendiente</option>
+                                            <option value="Confirmada" <?= $appointment['estado'] === 'Confirmada' ? 'selected' : '' ?>>Confirmada</option>
+                                            <option value="Completada" <?= $appointment['estado'] === 'Completada' ? 'selected' : '' ?>>Completada</option>
+                                            <option value="Cancelada" <?= $appointment['estado'] === 'Cancelada' ? 'selected' : '' ?>>Cancelada</option>
                                         </select>
                                     </form>
                                 </td>
                                 <td class="actions">
-                                    <a href="edit_appointment.php?id=<?php echo htmlspecialchars($appointment['cita_id']); ?>">Editar</a>
-                                    <a href="delete_appointment.php?id=<?php echo htmlspecialchars($appointment['cita_id']); ?>" onclick="return confirm('¿Estás seguro de que quieres eliminar esta cita?');">Eliminar</a>
+                                    <a href="edit_appointment.php?id=<?= e($appointment['cita_id']) ?>">Editar</a>
+                                    <form action="delete_appointment.php" method="post" style="display:inline;" onsubmit="return confirm('¿Estás seguro de que quieres eliminar esta cita?');">
+                                        <?= csrf_field() ?>
+                                        <input type="hidden" name="id" value="<?= e($appointment['cita_id']) ?>">
+                                        <button type="submit">Eliminar</button>
+                                    </form>
                                 </td>
                             </tr>
                         <?php endforeach; ?>
@@ -102,7 +108,7 @@ $appointments = $doctorController->getAppointmentsByDoctorId($doctor_id);
                     }
                 }
             }
-            xhr.send("appointment_id=" + appointmentId + "&status=" + status);
+            xhr.send("appointment_id=" + encodeURIComponent(appointmentId) + "&status=" + encodeURIComponent(status) + "&_csrf=<?= e(csrf_token()) ?>");
         }
     </script>
 </body>

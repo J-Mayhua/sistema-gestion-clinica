@@ -2,6 +2,7 @@
 require_once __DIR__ . '/../../config/bootstrap.php';
 require_doctor();
 require_post();
+csrf_require();
 
 require_once __DIR__ . '/../../controllers/DoctorController.php';
 

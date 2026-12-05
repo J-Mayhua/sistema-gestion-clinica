@@ -14,6 +14,8 @@ class DoctorController {
 
     public function createDoctor() {
         require_admin();
+        require_post();
+        csrf_require();
 
         $doctor = new Doctor();
         $doctor->correo = htmlspecialchars(strip_tags($_POST['correo']));
@@ -39,6 +41,7 @@ class DoctorController {
 
     public function loginDoctor() {
         require_post();
+        csrf_require();
 
         $message = '';
     
@@ -73,6 +76,7 @@ class DoctorController {
     public function updateCalendar($calendarData = null) {
         require_doctor();
         require_post();
+        csrf_require();
 
         $calendarData = $calendarData ?? ($_POST['calendar_data'] ?? null);
 
@@ -116,6 +120,8 @@ class DoctorController {
 
     public function updateAppointmentStatus($appointmentId, $status) {
         require_doctor();
+        require_post();
+        csrf_require();
 
         $appointment = $this->appointmentModel->getAppointmentByIddd($appointmentId);
 
@@ -144,6 +150,8 @@ class DoctorController {
 
     public function createAppointment($appointmentData) {
         require_doctor();
+        require_post();
+        csrf_require();
 
         $this->appointmentModel->dni = $appointmentData['dni'];
         $this->appointmentModel->fecha_nacimiento = $appointmentData['fecha_nacimiento'];
@@ -163,6 +171,8 @@ class DoctorController {
 
     public function updateAppointment($appointmentData) {
         require_doctor();
+        require_post();
+        csrf_require();
 
         $appointment = $this->appointmentModel->getAppointmentById($appointmentData['cita_id']);
 
@@ -191,6 +201,8 @@ class DoctorController {
 
     public function deleteAppointment($appointmentId) {
         require_doctor();
+        require_post();
+        csrf_require();
 
         $appointment = $this->appointmentModel->getAppointmentById($appointmentId);
 
@@ -209,6 +221,7 @@ class DoctorController {
         require_doctor();
 
         if (app_is_post()) {
+            csrf_require();
             $_SESSION['message'] = "La creación directa de pacientes requiere un correo y usuario. Usa el registro público.";
             $_SESSION['message_type'] = "error";
             redirect('views/doctor/dashboard.php');

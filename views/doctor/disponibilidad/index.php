@@ -157,6 +157,7 @@ $doctor_name = $_SESSION['doctor_name'];
 
     <script>
     // Variables globales para el modal
+const csrfToken = '<?= e(csrf_token()) ?>';
 let disponibilidadIdActual = null;
 const modal = document.getElementById('modal-estado');
 const closeModal = document.querySelector('.close');
@@ -177,6 +178,7 @@ document.getElementById("form-horario").addEventListener("submit", function(e) {
     e.preventDefault();
 
     const formData = new FormData(this);
+    formData.append('_csrf', csrfToken);
     
     // Validar que hora_fin sea mayor a hora_inicio
     const horaInicio = document.getElementById('hora_inicio').value;
@@ -268,6 +270,7 @@ function cambiarEstado(disponibilidadId, nuevoEstado) {
     const formData = new FormData();
     formData.append('disponibilidad_id', disponibilidadId);
     formData.append('estado', nuevoEstado);
+    formData.append('_csrf', csrfToken);
 
     fetch("/clinica1/controllers/DisponibilidadController.php?action=cambiarEstado", {
         method: "POST",
@@ -297,6 +300,7 @@ function eliminarHorario(disponibilidadId) {
 
     const formData = new FormData();
     formData.append('disponibilidad_id', disponibilidadId);
+    formData.append('_csrf', csrfToken);
 
     fetch("/clinica1/controllers/DisponibilidadController.php?action=eliminar", {
         method: "POST",

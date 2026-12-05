@@ -6,6 +6,7 @@ class AppointmentController {
     public function createAppointment() {
         require_patient();
         require_post();
+        csrf_require();
 
         $appointment = new Appointment();
         $appointment->dni = htmlspecialchars(strip_tags($_POST['dni'] ?? ''));

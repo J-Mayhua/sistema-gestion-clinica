@@ -4,6 +4,7 @@ require_once __DIR__ . '/../../controllers/UserController.php';
 
 require_login();
 require_post();
+csrf_require();
 
 $destino = is_doctor()
     ? 'views/users/patient_appointments.php'

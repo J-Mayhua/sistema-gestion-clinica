@@ -25,6 +25,7 @@ class DisponibilidadController {
     public function guardar() {
         require_doctor();
         require_post();
+        csrf_require();
 
         // Validar datos requeridos
         if (!isset($_POST['fecha']) || empty($_POST['fecha'])) {
@@ -129,6 +130,7 @@ class DisponibilidadController {
     public function cambiarEstado() {
         require_doctor();
         require_post();
+        csrf_require();
 
         if (!isset($_POST['disponibilidad_id']) || !isset($_POST['estado'])) {
             json_response(["success" => false, "message" => "Datos incompletos"], 422);
@@ -165,6 +167,7 @@ class DisponibilidadController {
     public function eliminar() {
         require_doctor();
         require_post();
+        csrf_require();
 
         if (!isset($_POST['disponibilidad_id'])) {
             json_response(["success" => false, "message" => "ID de horario no válido"], 422);
