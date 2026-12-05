@@ -1225,13 +1225,4 @@ ol {
     }
 }
 
-.video-section video {
-    display: block;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: #000000;
-}
 

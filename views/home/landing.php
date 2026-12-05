@@ -1,8 +1,6 @@
 <?php
 require_once __DIR__ . '/../../config/bootstrap.php';
 require_once __DIR__ . '/../partials/icons.php';
-
-$videoFile = __DIR__ . '/../../assets/video/inicio.mp4';
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -64,16 +62,6 @@ $videoFile = __DIR__ . '/../../assets/video/inicio.mp4';
             </div>
         </div>
     </section>
-
-    <?php if (is_file($videoFile)): ?>
-        <section class="section section--tight video-section" aria-label="Presentación de la clínica">
-            <div class="container">
-                <video src="<?= e(app_url('assets/video/inicio.mp4')) ?>" autoplay muted loop playsinline preload="metadata" aria-label="Recorrido breve por la clínica HappyDent"></video>
-            </div>
-        </section>
-    <?php else: ?>
-        <!-- Falta assets/video/inicio.mp4. Copia allí el video corto en bucle; la sección se ocultará mientras no exista. -->
-    <?php endif; ?>
 
     <section class="section" aria-labelledby="treatments-title" data-carousel>
         <div class="container">
@@ -144,32 +132,7 @@ $videoFile = __DIR__ . '/../../assets/video/inicio.mp4';
 </main>
 
 <?php include __DIR__ . '/../cabecera/pie.php'; ?>
-<script>
-(function () {
-    var video = document.querySelector(".video-section video");
-    var query = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    if (!video || !query) {
-        return;
-    }
-
-    var sync = function () {
-        if (query.matches) {
-            video.removeAttribute("autoplay");
-            video.pause();
-        } else {
-            video.setAttribute("autoplay", "");
-            video.play().catch(function () {});
-        }
-    };
-
-    sync();
-
-    if (query.addEventListener) {
-        query.addEventListener("change", sync);
-    }
-})();
-</script>
 <script src="<?= e(app_url('assets/js/carousel.js')) ?>" defer></script>
 </body>
 </html>
