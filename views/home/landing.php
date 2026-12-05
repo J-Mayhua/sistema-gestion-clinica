@@ -75,120 +75,69 @@ $videoFile = __DIR__ . '/../../assets/video/inicio.mp4';
         <!-- Falta assets/video/inicio.mp4. Copia allí el video corto en bucle; la sección se ocultará mientras no exista. -->
     <?php endif; ?>
 
-    <section class="section" id="servicios" aria-labelledby="services-title">
+    <section class="section" aria-labelledby="treatments-title" data-carousel>
         <div class="container">
-            <div class="section-heading">
-                <span class="eyebrow">Servicios</span>
-                <h2 id="services-title">Tratamientos que cubrimos</h2>
-                <p class="lead">Cada servicio se explica en una línea para que sepas qué esperar antes de reservar.</p>
+            <div class="carousel-head">
+                <div class="section-heading">
+                    <span class="eyebrow">Tratamientos</span>
+                    <h2 id="treatments-title">Tratamientos</h2>
+                </div>
+                <div class="carousel-controls">
+                    <button type="button" class="carousel-control" data-carousel-prev aria-label="Ver tratamientos anteriores"><?= hd_icon('chevron-left') ?></button>
+                    <button type="button" class="carousel-control" data-carousel-next aria-label="Ver siguientes tratamientos"><?= hd_icon('chevron-right') ?></button>
+                </div>
             </div>
 
-            <ul class="service-list">
-                <li>
-                    <div>
+            <div class="carousel-track" data-carousel-track tabindex="0" role="region" aria-label="Carrusel de tratamientos">
+                <article class="treatment-card">
+                    <img src="<?= e(app_url('assets/images/ortodoncia.jpg')) ?>" alt="Ortodoncia" loading="lazy" decoding="async">
+                    <div class="treatment-body">
                         <h3>Ortodoncia</h3>
-                        <p>Corrección de la posición dental y la mordida con seguimiento periódico.</p>
+                        <p>Alineamos tus dientes y cuidamos la mordida con opciones adaptadas a cada etapa.</p>
                     </div>
-                    <a href="<?= e(app_url('views/especialidades/especialidades.php')) ?>">Ver detalle</a>
-                </li>
-                <li>
-                    <div>
+                </article>
+                <article class="treatment-card">
+                    <img src="<?= e(app_url('assets/images/endodoncia.jfif')) ?>" alt="Endodoncia" loading="lazy" decoding="async">
+                    <div class="treatment-body">
                         <h3>Endodoncia</h3>
-                        <p>Tratamiento del conducto para conservar una pieza dental dañada.</p>
+                        <p>Tratamos piezas dañadas para conservar tu diente y aliviar la molestia.</p>
                     </div>
-                    <a href="<?= e(app_url('views/especialidades/especialidades.php')) ?>">Ver detalle</a>
-                </li>
-                <li>
-                    <div>
+                </article>
+                <article class="treatment-card">
+                    <img src="<?= e(app_url('assets/images/profilaxis.jfif')) ?>" alt="Profilaxis" loading="lazy" decoding="async">
+                    <div class="treatment-body">
                         <h3>Profilaxis</h3>
-                        <p>Limpieza profesional para retirar sarro y prevenir caries.</p>
+                        <p>Limpieza profesional para prevenir caries y mantener encías saludables.</p>
                     </div>
-                    <a href="<?= e(app_url('views/especialidades/especialidades.php')) ?>">Ver detalle</a>
-                </li>
-                <li>
-                    <div>
-                        <h3>Implantes</h3>
-                        <p>Reemplazo de piezas ausentes con una solución fija y estable.</p>
+                </article>
+                <article class="treatment-card">
+                    <img src="<?= e(app_url('assets/images/restauracion dental.png')) ?>" alt="Restauración dental" loading="lazy" decoding="async">
+                    <div class="treatment-body">
+                        <h3>Restauración dental</h3>
+                        <p>Devolvemos al diente dañado la forma y la función perdida con materiales específicos.</p>
                     </div>
-                    <a href="<?= e(app_url('views/especialidades/especialidades.php')) ?>">Ver detalle</a>
-                </li>
-                <li>
-                    <div>
+                </article>
+                <article class="treatment-card">
+                    <img src="<?= e(app_url('assets/images/protesis.png')) ?>" alt="Prótesis dental" loading="lazy" decoding="async">
+                    <div class="treatment-body">
                         <h3>Prótesis</h3>
-                        <p>Rehabilitación de la función y la estética con prótesis fijas o removibles.</p>
+                        <p>Recuperamos función y estética con prótesis fijas o removibles.</p>
                     </div>
-                    <a href="<?= e(app_url('views/especialidades/especialidades.php')) ?>">Ver detalle</a>
-                </li>
-                <li>
-                    <div>
+                </article>
+                <article class="treatment-card">
+                    <img src="<?= e(app_url('assets/images/implante.jpg')) ?>" alt="Implantes dentales" loading="lazy" decoding="async">
+                    <div class="treatment-body">
+                        <h3>Implantes</h3>
+                        <p>Reemplazamos piezas ausentes con soluciones estables y de aspecto natural.</p>
+                    </div>
+                </article>
+                <article class="treatment-card">
+                    <img src="<?= e(app_url('assets/images/exodoncia.jpg')) ?>" alt="Exodoncia" loading="lazy" decoding="async">
+                    <div class="treatment-body">
                         <h3>Exodoncia</h3>
-                        <p>Extracción de piezas dañadas con indicaciones de cuidado posterior.</p>
+                        <p>Extracciones cuidadosas con indicaciones claras para tu recuperación.</p>
                     </div>
-                    <a href="<?= e(app_url('views/especialidades/especialidades.php')) ?>">Ver detalle</a>
-                </li>
-            </ul>
-        </div>
-    </section>
-
-    <section class="section" aria-labelledby="steps-title">
-        <div class="container">
-            <div class="section-heading">
-                <span class="eyebrow">Reserva</span>
-                <h2 id="steps-title">Cómo reservar tu cita</h2>
-                <p class="lead">El proceso es el mismo que verás en tu panel de paciente.</p>
-            </div>
-
-            <ol class="booking-steps">
-                <li>
-                    <span class="step-number">1</span>
-                    <div>
-                        <h3>Elige un horario disponible</h3>
-                        <p>Filtra por especialidad y selecciona la fecha y hora que prefieras.</p>
-                    </div>
-                </li>
-                <li>
-                    <span class="step-number">2</span>
-                    <div>
-                        <h3>Completa tus datos</h3>
-                        <p>Ingresa DNI, fecha de nacimiento, dirección y un teléfono de contacto.</p>
-                    </div>
-                </li>
-                <li>
-                    <span class="step-number">3</span>
-                    <div>
-                        <h3>Revisa y confirma</h3>
-                        <p>Verifica el resumen. La cita queda pendiente hasta que el consultorio la confirme.</p>
-                    </div>
-                </li>
-            </ol>
-        </div>
-    </section>
-
-    <section class="section" aria-labelledby="faq-title">
-        <div class="container faq-layout">
-            <div class="section-heading">
-                <span class="eyebrow">Dudas frecuentes</span>
-                <h2 id="faq-title">Preguntas frecuentes</h2>
-                <p class="lead">Respuestas breves sobre el uso del sistema de citas.</p>
-            </div>
-
-            <div class="faq-list">
-                <details>
-                    <summary>¿Necesito crear una cuenta para reservar?</summary>
-                    <p>Sí. El registro de paciente permite guardar tus datos y consultar el estado de tus citas.</p>
-                </details>
-                <details>
-                    <summary>¿Qué significa que mi cita esté pendiente?</summary>
-                    <p>La solicitud ya ocupa el horario, pero el consultorio todavía debe confirmarla.</p>
-                </details>
-                <details>
-                    <summary>¿Puedo cancelar una cita?</summary>
-                    <p>Sí, desde “Mis citas” mientras el estado permita la cancelación. El horario vuelve a quedar libre.</p>
-                </details>
-                <details>
-                    <summary>¿Los datos de contacto son reales?</summary>
-                    <p>No. Este es un proyecto de portafolio y los datos de la clínica son de ejemplo.</p>
-                </details>
+                </article>
             </div>
         </div>
     </section>
@@ -221,5 +170,6 @@ $videoFile = __DIR__ . '/../../assets/video/inicio.mp4';
     }
 })();
 </script>
+<script src="<?= e(app_url('assets/js/carousel.js')) ?>" defer></script>
 </body>
 </html>
