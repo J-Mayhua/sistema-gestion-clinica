@@ -28,6 +28,7 @@ $doctorName = trim(($doctor['nombres'] ?? '') . ' ' . ($doctor['apellidos'] ?? '
     <meta name="description" content="Conoce HappyDent: nuestra forma de trabajo, misión, visión y el doctor de ejemplo de la clínica.">
     <title>Nosotros | HappyDent</title>
     <link rel="stylesheet" href="<?= e(app_url('assets/css/base.css')) ?>">
+    <link rel="stylesheet" href="<?= e(app_url('assets/css/cabecera.css')) ?>">
     <link rel="stylesheet" href="<?= e(app_url('assets/css/nosotros.css')) ?>">
 </head>
 <body>
@@ -35,15 +36,15 @@ $doctorName = trim(($doctor['nombres'] ?? '') . ' ' . ($doctor['apellidos'] ?? '
 
 <main id="contenido-principal">
     <div class="container">
-        <header class="about-header">
+        <section class="about-header" aria-labelledby="about-title">
             <nav class="breadcrumbs" aria-label="Migas de pan">
                 <a href="<?= e(app_url('index.php')) ?>">Inicio</a>
                 <span aria-hidden="true">/</span>
                 <span aria-current="page">Nosotros</span>
             </nav>
-            <h1>Nosotros</h1>
+            <h1 id="about-title">Nosotros</h1>
             <p>Una clínica dental de ejemplo con atención cercana, información clara y reserva de citas en línea.</p>
-        </header>
+        </section>
 
         <section class="about-intro" aria-labelledby="quienes-somos">
             <div class="about-copy">
