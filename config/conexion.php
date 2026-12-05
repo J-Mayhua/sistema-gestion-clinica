@@ -26,8 +26,15 @@ class Conexion {
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
         ];
         if (($e['DB_SSL'] ?? 'false') === 'true') {
-            $opts[PDO::MYSQL_ATTR_SSL_CA] = $e['DB_SSL_CA'] ?? (__DIR__ . '/../ca.pem');
-            $opts[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = false;
+            $sslCaAttr = class_exists(\Pdo\Mysql::class)
+                ? \Pdo\Mysql::ATTR_SSL_CA
+                : PDO::MYSQL_ATTR_SSL_CA;
+            $sslVerifyAttr = class_exists(\Pdo\Mysql::class)
+                ? \Pdo\Mysql::ATTR_SSL_VERIFY_SERVER_CERT
+                : PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT;
+
+            $opts[$sslCaAttr] = $e['DB_SSL_CA'] ?? (__DIR__ . '/../ca.pem');
+            $opts[$sslVerifyAttr] = false;
         }
 
         try {
