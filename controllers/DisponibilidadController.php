@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/bootstrap.php';
 if (!class_exists('Disponibilidad')) {
     require_once __DIR__ . '/../models/Disponibilidad.php';
 }
@@ -12,7 +13,7 @@ class DisponibilidadController {
 
     // Mostrar formulario
     public function index() {
-        session_start();
+        app_session_start();
         if (!isset($_SESSION['doctor_id'])) {
             header("Location: /clinica1/views/doctor/login.php");
             exit();
@@ -27,7 +28,7 @@ class DisponibilidadController {
     // Guardar horario
     public function guardar() {
         header('Content-Type: application/json');
-        session_start();
+        app_session_start();
         
         if (!isset($_SESSION['doctor_id'])) {
             echo json_encode(["success" => false, "message" => "No autorizado"]);
@@ -80,7 +81,7 @@ class DisponibilidadController {
 
     // Devolver solo la lista de horarios (para AJAX) - Vista del DOCTOR
     public function obtenerHorariosHtml() {
-        session_start();
+        app_session_start();
         if (!isset($_SESSION['doctor_id'])) {
             echo '<div class="empty-state"><p>❌ No autorizado.</p></div>';
             return;
@@ -140,7 +141,7 @@ class DisponibilidadController {
     // NUEVA FUNCIÓN: Cambiar estado
     public function cambiarEstado() {
         header('Content-Type: application/json');
-        session_start();
+        app_session_start();
         
         if (!isset($_SESSION['doctor_id'])) {
             echo json_encode(["success" => false, "message" => "No autorizado"]);
@@ -178,7 +179,7 @@ class DisponibilidadController {
     // Eliminar horario
     public function eliminar() {
         header('Content-Type: application/json');
-        session_start();
+        app_session_start();
         
         if (!isset($_SESSION['doctor_id'])) {
             echo json_encode(["success" => false, "message" => "No autorizado"]);

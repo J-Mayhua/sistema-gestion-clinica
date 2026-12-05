@@ -1,7 +1,8 @@
+<?php require_once __DIR__ . '/../../config/bootstrap.php'; ?>
 <!-- views/users/doctor_appointments.php -->
 
 <?php
-session_start();
+app_session_start();
 
 if (!isset($_SESSION['usuario']) || !isset($_SESSION['doctor_id'])) {
     header("Location: login_register.php");

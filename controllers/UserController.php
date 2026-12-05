@@ -1,11 +1,12 @@
 <?php
+require_once __DIR__ . '/../config/bootstrap.php';
 require_once __DIR__ . '/../models/User.php';
 require_once __DIR__ . '/../models/Appointment.php';
 require_once __DIR__ . '/../models/Doctor.php'; // Asegúrate de que el modelo Doctor esté incluido
 
 class UserController {
     public function patientDashboard() {
-        session_start();
+        app_session_start();
     
         if (!isset($_SESSION['usuario'])) {
             header("Location: login_register.php");
@@ -30,7 +31,7 @@ class UserController {
 
     public function requestAppointment() {
         if (session_status() == PHP_SESSION_NONE) {
-            session_start();
+            app_session_start();
         }
     
         if (!isset($_SESSION['usuario'])) {
@@ -84,7 +85,7 @@ class UserController {
     }
 
     public function loginUser() {
-        session_start();
+        app_session_start();
 
         if (isset($_POST['usuario']) && isset($_POST['contrasena'])) {
             $usuario = htmlspecialchars(strip_tags($_POST['usuario']));

@@ -1,5 +1,6 @@
 <?php
-session_start(); // Inicia la sesión para manejar el estado del usuario
+require_once __DIR__ . '/../../config/bootstrap.php';
+app_session_start(); // Inicia la sesión para manejar el estado del usuario
 if (isset($_SESSION['usuario'])) {
     header("Location: patient_dashboard.php"); // Redirige si ya está autenticado
     exit();

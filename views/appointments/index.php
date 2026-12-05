@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../config/bootstrap.php';
 require_once '../../controllers/AppointmentController.php';
 $controller = new AppointmentController();
 $appointments = $controller->getAppointments();

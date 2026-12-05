@@ -1,5 +1,6 @@
 <?php
-session_start();
+require_once __DIR__ . '/../../config/bootstrap.php';
+app_session_start();
 
 // Verificar que el usuario esté logueado
 if (!isset($_SESSION['usuario']) || !isset($_SESSION['usuario_id'])) {

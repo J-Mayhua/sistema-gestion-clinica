@@ -1,4 +1,5 @@
-<?php include 'views/cabecera/cabecera.php'; ?>
+<?php
+require_once __DIR__ . '/config/bootstrap.php'; include 'views/cabecera/cabecera.php'; ?>
 <!DOCTYPE html>
 <html lang="es">
 <head>

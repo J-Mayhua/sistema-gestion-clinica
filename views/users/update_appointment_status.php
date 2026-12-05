@@ -1,5 +1,6 @@
 <?php
-session_start();
+require_once __DIR__ . '/../../config/bootstrap.php';
+app_session_start();
 
 if (!isset($_SESSION['doctor_id'])) {
     echo json_encode(["success" => false, "message" => "No autorizado"]);

@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/bootstrap.php';
 require_once __DIR__ . '/../models/Doctor.php';
 require_once __DIR__ . '/../models/Appointment.php';
 
@@ -44,7 +45,7 @@ class DoctorController {
     
             if ($result) {
                 if (password_verify($doctor->contrasena, $result['contrasena'])) {
-                    session_start();
+                    app_session_start();
                     $_SESSION['doctor_id'] = $result['doctor_id'];
                     $_SESSION['doctor_name'] = $result['nombres'];
                     header("Location: ../views/doctor/dashboard.php");
