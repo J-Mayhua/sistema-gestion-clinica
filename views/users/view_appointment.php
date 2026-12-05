@@ -25,120 +25,97 @@ if ($appointment['usuario_id'] != $_SESSION['usuario_id']) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Detalles de la Cita</title>
-    <style>
-        @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap");
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: "Poppins", sans-serif;
-        }
-
-        body {
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-            background: url('../../assets/images/DOC1.jpg') no-repeat center center fixed;
-            background-size: cover;
-            color: #333;
-        }
-
-        header {
-            background: rgba(0, 0, 0, 0.8);
-            color: #fff;
-            padding: 20px;
-            text-align: center;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-        }
-
-        header h1 {
-            font-size: 2em;
-            margin-bottom: 10px;
-        }
-
-        main {
-            flex: 1;
-            padding: 30px;
-            background: rgba(255, 255, 255, 0.9);
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-            margin: 20px;
-            max-width: 800px;
-            margin: 40px auto;
-        }
-
-        section {
-            margin-bottom: 20px;
-        }
-
-        section h2 {
-            font-size: 1.8em;
-            margin-bottom: 15px;
-            color: #333;
-        }
-
-        p {
-            margin-bottom: 10px;
-            font-size: 1.1em;
-        }
-
-        strong {
-            font-weight: 600;
-        }
-
-        a {
-            display: inline-block;
-            margin-top: 15px;
-            padding: 10px 20px;
-            color: #fff;
-            background-color: #4CAF50;
-            text-decoration: none;
-            border-radius: 5px;
-            transition: background-color 0.3s ease;
-        }
-
-        a:hover {
-            background-color: #45a049;
-        }
-
-        a.cancel {
-            background-color: #f44336;
-        }
-
-        a.cancel:hover {
-            background-color: #d32f2f;
-        }
-    </style>
+    <meta name="description" content="Detalle de una cita del paciente en HappyDent.">
+    <title>Detalle de cita | HappyDent</title>
+    <link rel="stylesheet" href="<?= e(app_url('assets/css/base.css')) ?>">
+    <link rel="stylesheet" href="<?= e(app_url('assets/css/patient.css')) ?>">
 </head>
 <body>
-    <header>
-        <h1>Detalles de la Cita</h1>
-    </header>
-    <main>
-        <section>
-            <h2>Información de la Cita</h2>
-            <p><strong>Fecha de Solicitud:</strong> <?php echo isset($appointment['fecha_solicitud']) ? htmlspecialchars($appointment['fecha_solicitud']) : 'No disponible'; ?></p>
-            <p><strong>Especialidad:</strong> <?php echo htmlspecialchars($appointment['especialidad']); ?></p>
-            <p><strong>Doctor:</strong> <?php echo htmlspecialchars($appointment['doctor_id']); ?></p>
-            <p><strong>Estado:</strong> <?php echo htmlspecialchars($appointment['estado'] ?? 'Pendiente'); ?></p>
-            <p><strong>DNI:</strong> <?php echo htmlspecialchars($appointment['dni']); ?></p>
-            <p><strong>Fecha de Nacimiento:</strong> <?php echo htmlspecialchars($appointment['fecha_nacimiento']); ?></p>
-            <p><strong>Sexo:</strong> <?php echo htmlspecialchars($appointment['sexo']); ?></p>
-            <p><strong>Dirección:</strong> <?php echo htmlspecialchars($appointment['direccion']); ?></p>
-            <p><strong>Teléfono:</strong> <?php echo htmlspecialchars($appointment['telefono']); ?></p>
+<?php
+$headerVariant = 'patient';
+include __DIR__ . '/../cabecera/cabecera.php';
+$estado = $appointment['estado'] ?? 'Pendiente';
+$estadoKey = strtolower($estado);
+$badgeClasses = [
+    'pendiente' => 'badge-pending',
+    'confirmada' => 'badge-confirmed',
+    'completada' => 'badge-completed',
+    'cancelada' => 'badge-cancelled',
+];
+$badgeClass = $badgeClasses[$estadoKey] ?? 'badge-neutral';
+$sexo = ($appointment['sexo'] ?? '') === 'M' ? 'Masculino' : ((($appointment['sexo'] ?? '') === 'F') ? 'Femenino' : ($appointment['sexo'] ?? '—'));
+$fechaNacimiento = !empty($appointment['fecha_nacimiento']) ? date('d/m/Y', strtotime($appointment['fecha_nacimiento'])) : '—';
+?>
 
-            <?php if (Appointment::transicionValida($appointment['estado'] ?? 'Pendiente', 'Cancelada')): ?>
-                <form action="cancel_appointment.php" method="post" onsubmit="return confirm('¿Estás seguro de que quieres cancelar esta cita?');">
-                    <?= csrf_field() ?>
-                    <input type="hidden" name="id" value="<?= e($appointment['cita_id']) ?>">
-                    <button type="submit" class="cancel">Cancelar Cita</button>
-                </form>
-            <?php endif; ?>
+<main id="contenido-principal" class="dashboard-main">
+    <div class="container-narrow">
+        <div class="page-header">
+            <div>
+                <span class="eyebrow">Detalle de cita</span>
+                <h1><?= e($appointment['especialidad'] ?? 'Consulta') ?></h1>
+                <p>Solicitud registrada el <?= e($appointment['fecha_solicitud'] ?? '—') ?>.</p>
+            </div>
+            <span class="badge <?= e($badgeClass) ?>"><?= e($estado) ?></span>
+        </div>
 
-            <a href="patient_appointment_history.php">Volver al Historial de Citas</a>
+        <section class="detail-card" aria-labelledby="detail-title">
+            <div class="detail-head">
+                <div>
+                    <h2 id="detail-title">Información de la cita</h2>
+                    <p>Estos son los datos enviados al solicitar el horario.</p>
+                </div>
+            </div>
+
+            <dl class="detail-grid">
+                <div>
+                    <dt>Especialidad</dt>
+                    <dd><?= e($appointment['especialidad'] ?? '—') ?></dd>
+                </div>
+                <div>
+                    <dt>Doctor</dt>
+                    <dd><?= e($appointment['doctor_id'] ?? '—') ?></dd>
+                </div>
+                <div>
+                    <dt>DNI</dt>
+                    <dd><?= e($appointment['dni'] ?? '—') ?></dd>
+                </div>
+                <div>
+                    <dt>Fecha de nacimiento</dt>
+                    <dd><?= e($fechaNacimiento) ?></dd>
+                </div>
+                <div>
+                    <dt>Sexo</dt>
+                    <dd><?= e($sexo) ?></dd>
+                </div>
+                <div>
+                    <dt>Teléfono</dt>
+                    <dd><?= e($appointment['telefono'] ?? '—') ?></dd>
+                </div>
+                <div>
+                    <dt>Dirección</dt>
+                    <dd><?= e($appointment['direccion'] ?? '—') ?></dd>
+                </div>
+                <div>
+                    <dt>Fecha de solicitud</dt>
+                    <dd><?= e($appointment['fecha_solicitud'] ?? '—') ?></dd>
+                </div>
+            </dl>
+
+            <div class="detail-actions">
+                <a class="btn btn-secondary" href="<?= e(app_url('views/users/patient_appointment_history.php')) ?>"><?= hd_icon('arrow-left', 'icon-sm') ?> Volver a mis citas</a>
+                <?php if (Appointment::transicionValida($estado, 'Cancelada')): ?>
+                    <form action="<?= e(app_url('views/users/cancel_appointment.php')) ?>" method="post" data-confirm="¿Cancelar esta cita? El horario volverá a quedar disponible." data-confirm-label="Sí, cancelar cita">
+                        <?= csrf_field() ?>
+                        <input type="hidden" name="id" value="<?= e($appointment['cita_id']) ?>">
+                        <button class="btn btn-danger" type="submit">Cancelar cita</button>
+                    </form>
+                <?php endif; ?>
+            </div>
         </section>
-    </main>
+    </div>
+</main>
+
+<?php include __DIR__ . '/../partials/confirm_modal.php'; ?>
+<?php include __DIR__ . '/../cabecera/pie.php'; ?>
 </body>
 </html>

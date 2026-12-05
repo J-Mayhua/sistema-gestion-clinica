@@ -12,74 +12,45 @@ $appointments = $userController->getPatientAppointmentsByIdd($_SESSION['usuario_
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mi Historial de Citas</title>
-    <link rel="stylesheet" href="../../assets/css/patient_styles.css">
-    <link rel="stylesheet" href="../../assets/css/lista.css">
+    <meta name="description" content="Historial de citas del paciente en HappyDent.">
+    <title>Mis citas | HappyDent</title>
+    <link rel="stylesheet" href="<?= e(app_url('assets/css/base.css')) ?>">
+    <link rel="stylesheet" href="<?= e(app_url('assets/css/patient.css')) ?>">
 </head>
 <body>
-<header>
-    <div class="logo">HappyDent</div>
-    <div class="user-actions">
-        <a href="logout.php">SALIR</a>
-    </div>
-</header>
-<main>
-    <div class="column left">
-        <img src="<?php echo htmlspecialchars($_SESSION['profile_image'] ?? '../../assets/images/tarjeta.jpg'); ?>" alt="Foto de perfil" class="profile-image">
-        <a href="patient_dashboard.php" class="action-button">INICIO</a>
-        <a href="patient_request_form.php" class="action-button">REALIZAR CITA</a>
-    </div>
-    <main>
-        <section>
-            <h2>Mis Citas</h2>
-            <?php if (empty($appointments)): ?>
-                <p class="empty-message">No tienes citas registradas.</p>
-            <?php else: ?>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Fecha de Solicitud</th>
-                            <th>Fecha/Hora de Cita</th>
-                            <th>Especialidad</th>
-                            <th>Doctor</th>
-                            <th>Estado</th>
-                            <th>Acciones</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <?php foreach ($appointments as $appointment): ?>
-                            <tr>
-                                <td><?= e($appointment['fecha_solicitud']) ?></td>
-                                <td>
-                                    <?php if (!empty($appointment['cita_fecha'])): ?>
-                                        <?= e(date('d/m/Y', strtotime($appointment['cita_fecha']))) ?>
-                                        <?= e(substr($appointment['hora_inicio'], 0, 5)) ?>-<?= e(substr($appointment['hora_fin'], 0, 5)) ?>
-                                    <?php else: ?>
-                                        Sin horario
-                                    <?php endif; ?>
-                                </td>
-                                <td><?= e($appointment['especialidad']) ?></td>
-                                <td><?= e($appointment['nombre_doctor'] ?? ('Doctor #' . $appointment['doctor_id'])) ?></td>
+<?php $headerVariant = 'patient'; include __DIR__ . '/../cabecera/cabecera.php'; ?>
 
-                                <td class="status-<?= e(strtolower($appointment['estado'] ?? 'pendiente')) ?>">
-                                    <?php echo htmlspecialchars($appointment['estado'] ?? 'Pendiente'); ?>
-                                </td>
-                                <td>
-                                    <a href="view_appointment.php?id=<?= e($appointment['cita_id']) ?>">Ver Detalles</a>
-                                    <?php if (Appointment::transicionValida($appointment['estado'] ?? 'Pendiente', 'Cancelada')): ?>
-                                        <form action="cancel_appointment.php" method="post" style="display:inline;" onsubmit="return confirm('¿Estás seguro de que quieres cancelar esta cita?');">
-                                            <?= csrf_field() ?>
-                                            <input type="hidden" name="id" value="<?= e($appointment['cita_id']) ?>">
-                                            <button type="submit" class="cancel-link">Cancelar</button>
-                                        </form>
-                                    <?php endif; ?>
-                                </td>
-                            </tr>
-                        <?php endforeach; ?>
-                    </tbody>
-                </table>
-            <?php endif; ?>
+<main id="contenido-principal" class="dashboard-main">
+    <div class="container">
+        <div class="page-header">
+            <div>
+                <span class="eyebrow">Panel del paciente</span>
+                <h1>Mis citas</h1>
+                <p>Revisa el estado de tus solicitudes y cancela solo cuando el estado lo permita.</p>
+            </div>
+            <div class="cluster">
+                <a class="btn btn-secondary" href="<?= e(app_url('views/users/patient_dashboard.php')) ?>"><?= hd_icon('arrow-left', 'icon-sm') ?> Volver al panel</a>
+                <a class="btn btn-primary" href="<?= e(app_url('views/users/patient_request_form.php')) ?>"><?= hd_icon('calendar', 'icon-sm') ?> Reservar cita</a>
+            </div>
+        </div>
+
+        <section class="section-panel" aria-labelledby="history-title">
+            <div class="section-panel-head">
+                <div>
+                    <h2 id="history-title">Historial</h2>
+                    <p><?= count($appointments) ?> <?= count($appointments) === 1 ? 'cita registrada' : 'citas registradas' ?>.</p>
+                </div>
+            </div>
+            <?php
+            $emptyTitle = 'Todavía no tienes citas';
+            $emptyText = 'Elige un horario disponible y aparecerá aquí con su estado actual.';
+            include __DIR__ . '/../partials/patient_appointments_list.php';
+            ?>
         </section>
-    </main>
+    </div>
+</main>
+
+<?php include __DIR__ . '/../partials/confirm_modal.php'; ?>
+<?php include __DIR__ . '/../cabecera/pie.php'; ?>
 </body>
 </html>
