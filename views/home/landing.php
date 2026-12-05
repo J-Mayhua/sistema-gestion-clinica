@@ -1,6 +1,10 @@
 <?php
 require_once __DIR__ . '/../../config/bootstrap.php';
 require_once __DIR__ . '/../partials/icons.php';
+
+$videoId = '';
+$videoTitle = 'Presentación de HappyDent';
+$videoPoster = app_url('assets/images/clini.jpg');
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -63,190 +67,142 @@ require_once __DIR__ . '/../partials/icons.php';
         </div>
     </section>
 
-    <section class="section" id="servicios" aria-labelledby="services-title">
-        <div class="container">
-            <div class="section-heading section-heading--center">
-                <span class="eyebrow">Servicios</span>
-                <h2 id="services-title">Tratamientos para cada necesidad</h2>
-                <p class="lead">Un equipo multidisciplinario y una atención explicada con claridad, desde la prevención hasta la rehabilitación.</p>
+    <section class="section section--tight" aria-labelledby="video-title">
+        <div class="container video-layout">
+            <div>
+                <span class="eyebrow">Presentación</span>
+                <h2 id="video-title">Conoce HappyDent en un minuto</h2>
+                <p class="lead">Un recorrido breve por la clínica, la forma de atención y lo que puedes esperar antes de tu primera cita.</p>
             </div>
-
-            <div class="service-grid">
-                <article class="service-card">
-                    <span class="service-icon"><?= hd_icon('smile') ?></span>
-                    <h3>Ortodoncia</h3>
-                    <p>Alineamos tus dientes y cuidamos la mordida con opciones adaptadas a cada etapa.</p>
-                    <a class="service-link" href="<?= e(app_url('views/especialidades/especialidades.php')) ?>">Conocer más <?= hd_icon('arrow-right', 'icon-sm') ?></a>
-                </article>
-
-                <article class="service-card">
-                    <span class="service-icon"><?= hd_icon('activity') ?></span>
-                    <h3>Endodoncia</h3>
-                    <p>Tratamos piezas dañadas para conservar tu diente y aliviar la molestia.</p>
-                    <a class="service-link" href="<?= e(app_url('views/especialidades/especialidades.php')) ?>">Conocer más <?= hd_icon('arrow-right', 'icon-sm') ?></a>
-                </article>
-
-                <article class="service-card">
-                    <span class="service-icon"><?= hd_icon('sparkles') ?></span>
-                    <h3>Profilaxis</h3>
-                    <p>Limpieza profesional para prevenir caries y mantener encías saludables.</p>
-                    <a class="service-link" href="<?= e(app_url('views/especialidades/especialidades.php')) ?>">Conocer más <?= hd_icon('arrow-right', 'icon-sm') ?></a>
-                </article>
-
-                <article class="service-card">
-                    <span class="service-icon"><?= hd_icon('plus-circle') ?></span>
-                    <h3>Implantes</h3>
-                    <p>Reemplazamos piezas ausentes con soluciones estables y de aspecto natural.</p>
-                    <a class="service-link" href="<?= e(app_url('views/especialidades/especialidades.php')) ?>">Conocer más <?= hd_icon('arrow-right', 'icon-sm') ?></a>
-                </article>
-
-                <article class="service-card">
-                    <span class="service-icon"><?= hd_icon('award') ?></span>
-                    <h3>Prótesis</h3>
-                    <p>Recuperamos función y estética con prótesis fijas o removibles.</p>
-                    <a class="service-link" href="<?= e(app_url('views/especialidades/especialidades.php')) ?>">Conocer más <?= hd_icon('arrow-right', 'icon-sm') ?></a>
-                </article>
-
-                <article class="service-card">
-                    <span class="service-icon"><?= hd_icon('shield') ?></span>
-                    <h3>Exodoncia</h3>
-                    <p>Extracciones cuidadosas con indicaciones claras para tu recuperación.</p>
-                    <a class="service-link" href="<?= e(app_url('views/especialidades/especialidades.php')) ?>">Conocer más <?= hd_icon('arrow-right', 'icon-sm') ?></a>
-                </article>
+            <div class="video-media">
+                <!-- Para activar el video, asigna el ID de YouTube a $videoId. El iframe usa youtube-nocookie y carga diferida. -->
+                <img src="<?= e($videoPoster) ?>" alt="<?= e($videoTitle) ?>" loading="lazy" decoding="async">
+                <?php if ($videoId !== ''): ?>
+                    <iframe src="https://www.youtube-nocookie.com/embed/<?= e($videoId) ?>?rel=0" title="<?= e($videoTitle) ?>" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                <?php else: ?>
+                    <div class="video-placeholder">
+                        <strong>Video pendiente</strong>
+                        <span>Asigna el ID en <code>$videoId</code> para mostrar el reproductor.</span>
+                    </div>
+                <?php endif; ?>
             </div>
         </div>
     </section>
 
-    <section class="section section--muted" id="equipo" aria-labelledby="team-title">
+    <section class="section" id="servicios" aria-labelledby="services-title">
         <div class="container">
             <div class="section-heading">
-                <span class="eyebrow">Equipo</span>
-                <h2 id="team-title">Profesionales que te escuchan</h2>
-                <p class="lead">Conoce al equipo de ejemplo de HappyDent. Cada especialista acompaña tu tratamiento con explicaciones sencillas y seguimiento cercano.</p>
+                <span class="eyebrow">Servicios</span>
+                <h2 id="services-title">Tratamientos que cubrimos</h2>
+                <p class="lead">Cada servicio se explica en una línea para que sepas qué esperar antes de reservar.</p>
             </div>
 
-            <div class="team-grid">
-                <article class="team-card">
-                    <div class="team-media">
-                        <img src="<?= e(app_url('assets/images/DOC1.jpg')) ?>" alt="Dra. Ana Demo, odontología general" loading="lazy" decoding="async">
+            <ul class="service-list">
+                <li>
+                    <div>
+                        <h3>Ortodoncia</h3>
+                        <p>Corrección de la posición dental y la mordida con seguimiento periódico.</p>
                     </div>
-                    <div class="team-body">
-                        <span class="team-role">Odontología general</span>
-                        <h3>Dra. Ana Demo</h3>
-                        <p>Evaluación integral, prevención y tratamientos de cuidado diario.</p>
+                    <a href="<?= e(app_url('views/especialidades/especialidades.php')) ?>">Ver detalle</a>
+                </li>
+                <li>
+                    <div>
+                        <h3>Endodoncia</h3>
+                        <p>Tratamiento del conducto para conservar una pieza dental dañada.</p>
                     </div>
-                </article>
-
-                <article class="team-card">
-                    <div class="team-media">
-                        <img src="<?= e(app_url('assets/images/DOCTOR.jpg')) ?>" alt="Dr. Luis Muestra, ortodoncia" loading="lazy" decoding="async">
+                    <a href="<?= e(app_url('views/especialidades/especialidades.php')) ?>">Ver detalle</a>
+                </li>
+                <li>
+                    <div>
+                        <h3>Profilaxis</h3>
+                        <p>Limpieza profesional para retirar sarro y prevenir caries.</p>
                     </div>
-                    <div class="team-body">
-                        <span class="team-role">Ortodoncia</span>
-                        <h3>Dr. Luis Muestra</h3>
-                        <p>Alineación dental y planificación de tratamientos con seguimiento.</p>
+                    <a href="<?= e(app_url('views/especialidades/especialidades.php')) ?>">Ver detalle</a>
+                </li>
+                <li>
+                    <div>
+                        <h3>Implantes</h3>
+                        <p>Reemplazo de piezas ausentes con una solución fija y estable.</p>
                     </div>
-                </article>
-
-                <article class="team-card">
-                    <div class="team-media">
-                        <img src="<?= e(app_url('assets/images/doc.jfif')) ?>" alt="Dra. Carla Ejemplo, endodoncia" loading="lazy" decoding="async">
+                    <a href="<?= e(app_url('views/especialidades/especialidades.php')) ?>">Ver detalle</a>
+                </li>
+                <li>
+                    <div>
+                        <h3>Prótesis</h3>
+                        <p>Rehabilitación de la función y la estética con prótesis fijas o removibles.</p>
                     </div>
-                    <div class="team-body">
-                        <span class="team-role">Endodoncia</span>
-                        <h3>Dra. Carla Ejemplo</h3>
-                        <p>Conservación de piezas dentales y manejo del dolor con enfoque cuidadoso.</p>
+                    <a href="<?= e(app_url('views/especialidades/especialidades.php')) ?>">Ver detalle</a>
+                </li>
+                <li>
+                    <div>
+                        <h3>Exodoncia</h3>
+                        <p>Extracción de piezas dañadas con indicaciones de cuidado posterior.</p>
                     </div>
-                </article>
-            </div>
+                    <a href="<?= e(app_url('views/especialidades/especialidades.php')) ?>">Ver detalle</a>
+                </li>
+            </ul>
         </div>
     </section>
 
     <section class="section" aria-labelledby="steps-title">
         <div class="container">
-            <div class="section-heading section-heading--center">
-                <span class="eyebrow">Reserva simple</span>
-                <h2 id="steps-title">Tu cita en tres pasos</h2>
-                <p class="lead">Sin llamadas ni complicaciones: elige un horario, completa tus datos y confirma.</p>
+            <div class="section-heading">
+                <span class="eyebrow">Reserva</span>
+                <h2 id="steps-title">Cómo reservar tu cita</h2>
+                <p class="lead">El proceso es el mismo que verás en tu panel de paciente.</p>
             </div>
 
-            <div class="steps-grid">
-                <article class="step-card">
+            <ol class="booking-steps">
+                <li>
                     <span class="step-number">1</span>
-                    <h3>Elige tu horario</h3>
-                    <p>Consulta los horarios disponibles y selecciona el que mejor se ajuste a ti.</p>
-                </article>
-                <article class="step-card">
+                    <div>
+                        <h3>Elige un horario disponible</h3>
+                        <p>Filtra por especialidad y selecciona la fecha y hora que prefieras.</p>
+                    </div>
+                </li>
+                <li>
                     <span class="step-number">2</span>
-                    <h3>Completa tus datos</h3>
-                    <p>Ingresa tu información básica para que el equipo pueda atenderte.</p>
-                </article>
-                <article class="step-card">
+                    <div>
+                        <h3>Completa tus datos</h3>
+                        <p>Ingresa DNI, fecha de nacimiento, dirección y un teléfono de contacto.</p>
+                    </div>
+                </li>
+                <li>
                     <span class="step-number">3</span>
-                    <h3>Recibe confirmación</h3>
-                    <p>Tu solicitud queda registrada y el consultorio gestiona la confirmación.</p>
-                </article>
-            </div>
+                    <div>
+                        <h3>Revisa y confirma</h3>
+                        <p>Verifica el resumen. La cita queda pendiente hasta que el consultorio la confirme.</p>
+                    </div>
+                </li>
+            </ol>
         </div>
     </section>
 
-    <section class="cta-band" aria-labelledby="cta-title">
-        <div class="container cta-inner">
-            <div>
-                <h2 id="cta-title">¿Listo para cuidar tu sonrisa?</h2>
-                <p>Reserva tu evaluación y da el primer paso con tranquilidad.</p>
-            </div>
-            <a class="btn btn-light btn-lg" href="<?= e(app_url('views/users/login_register.php')) ?>">
-                <?= hd_icon('calendar', 'icon-sm') ?> Reservar mi cita
-            </a>
-        </div>
-    </section>
-
-    <section class="section" id="contacto" aria-labelledby="contact-title">
-        <div class="container contact-grid">
-            <div>
-                <span class="eyebrow">Contacto</span>
-                <h2 id="contact-title">Estamos cerca de ti</h2>
-                <p class="lead">Estos son datos de ejemplo para el portafolio. En un proyecto real se reemplazan por la dirección, teléfonos y correo de la clínica.</p>
-
-                <div class="contact-list">
-                    <div class="contact-item">
-                        <span class="contact-icon"><?= hd_icon('map-pin') ?></span>
-                        <div>
-                            <strong>Dirección</strong>
-                            <span>Av. Ejemplo 123, Ciudad Demo</span>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <span class="contact-icon"><?= hd_icon('phone') ?></span>
-                        <div>
-                            <strong>Teléfono</strong>
-                            <a href="tel:+51900000000">900 000 000</a>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <span class="contact-icon"><?= hd_icon('mail') ?></span>
-                        <div>
-                            <strong>Correo</strong>
-                            <a href="mailto:contacto@happydent.example">contacto@happydent.example</a>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <span class="contact-icon"><?= hd_icon('clock') ?></span>
-                        <div>
-                            <strong>Horario</strong>
-                            <span>Lun a vie 09:00–19:00 · Sáb 09:00–13:00</span>
-                        </div>
-                    </div>
-                </div>
+    <section class="section" aria-labelledby="faq-title">
+        <div class="container faq-layout">
+            <div class="section-heading">
+                <span class="eyebrow">Dudas frecuentes</span>
+                <h2 id="faq-title">Preguntas frecuentes</h2>
+                <p class="lead">Respuestas breves sobre el uso del sistema de citas.</p>
             </div>
 
-            <div class="map-card" role="img" aria-label="Mapa de ejemplo con la ubicación de HappyDent en Av. Ejemplo 123">
-                <div class="map-pin">
-                    <span class="map-icon"><?= hd_icon('map-pin') ?></span>
-                    <strong>HappyDent</strong>
-                    <span>Av. Ejemplo 123 · Ciudad Demo</span>
-                </div>
+            <div class="faq-list">
+                <details>
+                    <summary>¿Necesito crear una cuenta para reservar?</summary>
+                    <p>Sí. El registro de paciente permite guardar tus datos y consultar el estado de tus citas.</p>
+                </details>
+                <details>
+                    <summary>¿Qué significa que mi cita esté pendiente?</summary>
+                    <p>La solicitud ya ocupa el horario, pero el consultorio todavía debe confirmarla.</p>
+                </details>
+                <details>
+                    <summary>¿Puedo cancelar una cita?</summary>
+                    <p>Sí, desde “Mis citas” mientras el estado permita la cancelación. El horario vuelve a quedar libre.</p>
+                </details>
+                <details>
+                    <summary>¿Los datos de contacto son reales?</summary>
+                    <p>No. Este es un proyecto de portafolio y los datos de la clínica son de ejemplo.</p>
+                </details>
             </div>
         </div>
     </section>
