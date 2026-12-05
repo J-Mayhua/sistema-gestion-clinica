@@ -19,7 +19,7 @@ class DoctorController {
 
         $doctor = new Doctor();
         $doctor->correo = htmlspecialchars(strip_tags($_POST['correo']));
-        $doctor->contrasena = password_hash(htmlspecialchars(strip_tags($_POST['contrasena'])), PASSWORD_BCRYPT);
+        $doctor->contrasena = $_POST['contrasena'];
         $doctor->nombres = htmlspecialchars(strip_tags($_POST['nombres']));
         $doctor->apellidos = htmlspecialchars(strip_tags($_POST['apellidos']));
         $doctor->especialidad = htmlspecialchars(strip_tags($_POST['especialidad']));

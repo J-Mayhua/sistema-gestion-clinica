@@ -25,7 +25,7 @@ class Doctor {
         $stmt = $this->conn->prepare($query);
 
         $this->correo = htmlspecialchars(strip_tags($this->correo));
-        $this->contrasena = password_hash(htmlspecialchars(strip_tags($this->contrasena)), PASSWORD_BCRYPT);
+        $this->contrasena = password_hash($this->contrasena, PASSWORD_BCRYPT);
         $this->nombres = htmlspecialchars(strip_tags($this->nombres));
         $this->apellidos = htmlspecialchars(strip_tags($this->apellidos));
         $this->especialidad = htmlspecialchars(strip_tags($this->especialidad));
@@ -43,15 +43,25 @@ class Doctor {
         if ($stmt->execute()) {
             return true;
         }
-        printf("Error: %s.\n", $stmt->error);
+        error_log("Error de base de datos: " . $stmt->error);
         return false;
     }
 
     public function read() {
-        $query = "SELECT * FROM " . $this->table;
+        $query = "SELECT doctor_id, nombres, apellidos, especialidad, telefono, horario, correo
+                  FROM " . $this->table;
         $stmt = $this->conn->prepare($query);
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function getDoctorById($doctorId) {
+        $query = "SELECT doctor_id, nombres, apellidos, especialidad, telefono, horario, correo
+                  FROM " . $this->table . " WHERE doctor_id = :doctor_id LIMIT 1";
+        $stmt = $this->conn->prepare($query);
+        $stmt->bindParam(":doctor_id", $doctorId, PDO::PARAM_INT);
+        $stmt->execute();
+        return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
     public function login() {

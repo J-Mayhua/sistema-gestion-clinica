@@ -5,10 +5,8 @@ require_doctor();
 require_once __DIR__ . '/../../controllers/DoctorController.php';
 
 $doctorController = new DoctorController();
-$patients = $doctorController->getPatients(); // Método que deberás implementar en tu controlador
-
+$patients = $doctorController->getPatients();
 ?>
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -22,36 +20,38 @@ $patients = $doctorController->getPatients(); // Método que deberás implementa
         <h1>Lista de Pacientes</h1>
         <nav>
             <a href="dashboard.php">Inicio</a>
-            <a href="doctor_calendar.php">Modificar Calendario</a>
-            <a href="doctor_add_patient.php">Agregar Paciente</a>
+            <a href="doctor_appointments.php">Citas</a>
             <a href="logout.php">Salir</a>
         </nav>
     </header>
     <main>
-        <h2>Pacientes</h2>
-        <table>
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Nombre</th>
-                    <th>Correo</th>
-                    <th>Acciones</th>
-                </tr>
-            </thead>
-            <tbody>
-                <?php foreach ($patients as $patient) { ?>
+        <h2>Pacientes con citas</h2>
+        <?php if (empty($patients)): ?>
+            <p>No hay pacientes registrados.</p>
+        <?php else: ?>
+            <table>
+                <thead>
                     <tr>
-                        <td><?php echo htmlspecialchars($patient['id']); ?></td>
-                        <td><?php echo htmlspecialchars($patient['nombre']); ?></td>
-                        <td><?php echo htmlspecialchars($patient['correo']); ?></td>
-                        <td>
-                            <a href="doctor_edit_patient.php?id=<?php echo htmlspecialchars($patient['id']); ?>">Modificar</a>
-                            <a href="doctor_delete_patient.php?id=<?php echo htmlspecialchars($patient['id']); ?>" onclick="return confirm('¿Estás seguro de eliminar este paciente?');">Eliminar</a>
-                        </td>
+                        <th>Paciente</th>
+                        <th>DNI</th>
+                        <th>Teléfono</th>
+                        <th>Especialidad</th>
+                        <th>Estado</th>
                     </tr>
-                <?php } ?>
-            </tbody>
-        </table>
+                </thead>
+                <tbody>
+                    <?php foreach ($patients as $patient): ?>
+                        <tr>
+                            <td><?= e($patient['insertar_nombre']) ?></td>
+                            <td><?= e($patient['dni']) ?></td>
+                            <td><?= e($patient['telefono']) ?></td>
+                            <td><?= e($patient['especialidad']) ?></td>
+                            <td><?= e($patient['estado']) ?></td>
+                        </tr>
+                    <?php endforeach; ?>
+                </tbody>
+            </table>
+        <?php endif; ?>
     </main>
 </body>
 </html>

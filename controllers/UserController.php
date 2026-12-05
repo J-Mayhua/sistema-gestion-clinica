@@ -86,21 +86,50 @@ class UserController {
         require_post();
         csrf_require();
 
-        if (isset($_POST['nombre_completo']) && isset($_POST['correo_electronico']) && isset($_POST['usuario']) && isset($_POST['contrasena'])) {
-            $user = new User();
-            $user->nombre_completo = htmlspecialchars(strip_tags($_POST['nombre_completo']));
-            $user->correo_electronico = htmlspecialchars(strip_tags($_POST['correo_electronico']));
-            $user->usuario = htmlspecialchars(strip_tags($_POST['usuario']));
-            $user->contrasena = htmlspecialchars(strip_tags($_POST['contrasena']));
+        $nombre = trim($_POST['nombre_completo'] ?? '');
+        $correo = trim($_POST['correo_electronico'] ?? '');
+        $usuario = trim($_POST['usuario'] ?? '');
+        $contrasena = $_POST['contrasena'] ?? '';
 
-            if ($user->create()) {
-                echo json_encode(["message" => "Usuario creado exitosamente."]);
-            } else {
-                echo json_encode(["message" => "No se pudo crear el usuario."]);
-            }
-        } else {
-            echo json_encode(["message" => "Entrada inválida."]);
+        if ($nombre === '' || $usuario === '' || !filter_var($correo, FILTER_VALIDATE_EMAIL) || strlen($contrasena) < 8) {
+            $_SESSION['message'] = "Datos inválidos. Usa un correo válido y una contraseña de al menos 8 caracteres.";
+            $_SESSION['message_type'] = "error";
+            redirect('views/users/login_register.php');
         }
+
+        $user = new User();
+        $user->nombre_completo = htmlspecialchars(strip_tags($nombre));
+        $user->correo_electronico = htmlspecialchars(strip_tags($correo));
+        $user->usuario = htmlspecialchars(strip_tags($usuario));
+        $user->contrasena = $contrasena;
+
+        try {
+            if (!$user->create()) {
+                throw new RuntimeException('No se pudo crear el usuario.');
+            }
+
+            $authenticatedUser = $user->login($usuario, $contrasena);
+
+            if (!$authenticatedUser) {
+                throw new RuntimeException('No se pudo iniciar sesión.');
+            }
+
+            session_regenerate_id(true);
+            $_SESSION['usuario'] = $authenticatedUser['usuario'];
+            $_SESSION['usuario_id'] = (int) $authenticatedUser['usuario_id'];
+            $_SESSION['usuario_nombre'] = $authenticatedUser['nombre_completo'];
+            redirect('views/users/patient_dashboard.php');
+        } catch (PDOException $ex) {
+            error_log('Error al registrar usuario: ' . $ex->getMessage());
+            $_SESSION['message'] = "No se pudo registrar. El correo o usuario ya existe.";
+            $_SESSION['message_type'] = "error";
+        } catch (Throwable $ex) {
+            error_log('Error al registrar usuario: ' . $ex->getMessage());
+            $_SESSION['message'] = "No se pudo registrar el usuario.";
+            $_SESSION['message_type'] = "error";
+        }
+
+        redirect('views/users/login_register.php');
     }
 
     public function getUsers() {

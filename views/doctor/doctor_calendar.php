@@ -8,11 +8,11 @@ require_once __DIR__ . '/../../models/Appointment.php';
 $doctorController = new DoctorController();
 $appointmentModel = new Appointment();
 
-$availability = $appointmentModel->getDoctorAppointments($_SESSION['usuario_id']);
+$availability = $appointmentModel->getDoctorAppointments(current_doctor_id());
 
 $daysOccupied = [];
 foreach ($availability as $entry) {
-    $daysOccupied[] = $entry['fecha'];
+    $daysOccupied[] = substr((string) $entry['fecha_creacion'], 0, 10);
 }
 
 ?>

@@ -19,17 +19,18 @@ if (app_is_post()) {
         // No incluyas 'insertar_nombre' aquí
     ];
 
-    if ($userController->updateAppointment($_POST['cita_id'], $appointmentData)) {
-        header("Location: patient_appointments.php?message=Cita actualizada con éxito");
-        exit();
-    } else {
-        $error = "Error al actualizar la cita";
+    if ($userController->updateAppointment((int) $_POST['cita_id'], $appointmentData)) {
+        $destino = is_doctor()
+            ? 'views/users/patient_appointments.php'
+            : 'views/users/patient_appointment_history.php';
+        redirect($destino . '?message=Cita actualizada');
     }
+
+    $error = "Error al actualizar la cita";
 } elseif (isset($_GET['id'])) {
     $appointment = $userController->getAppointmentById($_GET['id']);
 } else {
-    header("Location: patient_appointments.php?message=ID de cita no proporcionado");
-    exit();
+    redirect('views/users/patient_appointment_history.php');
 }
 ?>
 

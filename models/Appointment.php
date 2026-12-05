@@ -53,16 +53,18 @@ class Appointment {
         if ($stmt->execute()) {
             return true;
         }
-        printf("Error: %s.\n", $stmt->error);
+        error_log("Error de base de datos: " . $stmt->error);
         return false;
     }
 
     // Lee las citas de un paciente
     public function getPatientAppointments($usuario_id) {
-        $query = "SELECT a.*, u.nombre_completo as nombre_paciente, d.nombre_completo as nombre_doctor, DATE(a.fecha_creacion) as fecha_solicitud, a.estado 
+        $query = "SELECT a.*, u.nombre_completo AS nombre_paciente,
+                         CONCAT(d.nombres, ' ', d.apellidos) AS nombre_doctor,
+                         DATE(a.fecha_creacion) AS fecha_solicitud
                   FROM " . $this->table . " a
                   JOIN login_usuario u ON a.usuario_id = u.usuario_id
-                  JOIN login_usuario d ON a.doctor_id = d.usuario_id  -- Aquí se une la tabla de doctores
+                  JOIN doctor d ON a.doctor_id = d.doctor_id
                   WHERE a.usuario_id = :usuario_id";
         $stmt = $this->conn->prepare($query);
         $stmt->bindParam(":usuario_id", $usuario_id);
@@ -72,13 +74,21 @@ class Appointment {
     
     
     public function getDoctorAppointments($doctor_id) {
-        $query = "SELECT a.*, u.nombre_completo as nombre_paciente, d.nombre_completo as nombre_doctor, a.estado 
+        $query = "SELECT a.*, u.nombre_completo AS nombre_paciente,
+                         CONCAT(d.nombres, ' ', d.apellidos) AS nombre_doctor
                   FROM " . $this->table . " a
                   JOIN login_usuario u ON a.usuario_id = u.usuario_id
-                  JOIN login_usuario d ON a.doctor_id = d.usuario_id
+                  JOIN doctor d ON a.doctor_id = d.doctor_id
                   WHERE a.doctor_id = :doctor_id";
         $stmt = $this->conn->prepare($query);
         $stmt->bindParam(":doctor_id", $doctor_id);
+        $stmt->execute();
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function read() {
+        $query = "SELECT * FROM " . $this->table;
+        $stmt = $this->conn->prepare($query);
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }

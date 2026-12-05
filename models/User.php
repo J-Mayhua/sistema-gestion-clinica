@@ -24,7 +24,7 @@ class User {
         $this->nombre_completo = htmlspecialchars(strip_tags($this->nombre_completo));
         $this->correo_electronico = htmlspecialchars(strip_tags($this->correo_electronico));
         $this->usuario = htmlspecialchars(strip_tags($this->usuario));
-        $this->contrasena = password_hash(htmlspecialchars(strip_tags($this->contrasena)), PASSWORD_BCRYPT);
+        $this->contrasena = password_hash($this->contrasena, PASSWORD_BCRYPT);
 
         $stmt->bindParam(":nombre_completo", $this->nombre_completo);
         $stmt->bindParam(":correo_electronico", $this->correo_electronico);
@@ -34,12 +34,13 @@ class User {
         if ($stmt->execute()) {
             return true;
         }
-        printf("Error: %s.\n", $stmt->error);
+        error_log("Error de base de datos: " . $stmt->error);
         return false;
     }
 
     public function read() {
-        $query = "SELECT * FROM " . $this->table;
+        $query = "SELECT usuario_id, nombre_completo, correo_electronico, usuario
+                  FROM " . $this->table;
         $stmt = $this->conn->prepare($query);
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -61,7 +62,7 @@ class User {
         $this->nombre_completo = htmlspecialchars(strip_tags($this->nombre_completo));
         $this->correo_electronico = htmlspecialchars(strip_tags($this->correo_electronico));
         $this->usuario = htmlspecialchars(strip_tags($this->usuario));
-        $this->contrasena = password_hash(htmlspecialchars(strip_tags($this->contrasena)), PASSWORD_BCRYPT);
+        $this->contrasena = password_hash($this->contrasena, PASSWORD_BCRYPT);
 
         $stmt->bindParam(":nombre_completo", $this->nombre_completo);
         $stmt->bindParam(":correo_electronico", $this->correo_electronico);
@@ -72,7 +73,7 @@ class User {
         if ($stmt->execute()) {
             return true;
         }
-        printf("Error: %s.\n", $stmt->error);
+        error_log("Error de base de datos: " . $stmt->error);
         return false;
     }
 

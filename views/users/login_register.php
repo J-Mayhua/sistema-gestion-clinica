@@ -24,6 +24,12 @@ if (isset($_SESSION['usuario'])) {
     </div>
 </header>
 <main>
+    <?php if (isset($_SESSION['message'])): ?>
+        <div class="message <?= e($_SESSION['message_type'] ?? 'error') ?>" style="margin:20px auto;max-width:600px;padding:12px;border-radius:8px;background:#f8d7da;color:#721c24;">
+            <?= e($_SESSION['message']) ?>
+        </div>
+        <?php unset($_SESSION['message'], $_SESSION['message_type']); ?>
+    <?php endif; ?>
     <div class="contenedor__todo">
         <div class="caja__trasera">
             <div class="caja__trasera-login">
