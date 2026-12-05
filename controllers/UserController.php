@@ -57,28 +57,60 @@ class UserController {
         require_post();
         csrf_require();
 
-        if (isset($_POST['request_appointment'])) {
-            $appointmentModel = new Appointment();
-            $appointmentModel->dni = htmlspecialchars(strip_tags($_POST['dni']));
-            $appointmentModel->fecha_nacimiento = htmlspecialchars(strip_tags($_POST['fecha_nacimiento']));
-            $appointmentModel->sexo = htmlspecialchars(strip_tags($_POST['sexo']));
-            $appointmentModel->direccion = htmlspecialchars(strip_tags($_POST['direccion']));
-            $appointmentModel->telefono = htmlspecialchars(strip_tags($_POST['telefono']));
-            $appointmentModel->especialidad = htmlspecialchars(strip_tags($_POST['especialidad']));
-            $appointmentModel->usuario_id = htmlspecialchars(strip_tags($_SESSION['usuario_id']));
-            $appointmentModel->doctor_id = htmlspecialchars(strip_tags($_POST['doctor_id']));
-            $appointmentModel->insertar_nombre = htmlspecialchars(strip_tags($_SESSION['usuario_nombre']));
-    
-            if ($appointmentModel->create()) {
-                $_SESSION['message'] = "Cita solicitada exitosamente.";
-                $_SESSION['message_type'] = "success";
-                return true;
-            }
+        $slotId = (int) ($_POST['disponibilidad_id'] ?? 0);
+        $dni = trim($_POST['dni'] ?? '');
+        $fechaNacimiento = trim($_POST['fecha_nacimiento'] ?? '');
+        $sexo = trim($_POST['sexo'] ?? '');
+        $direccion = trim($_POST['direccion'] ?? '');
+        $telefono = trim($_POST['telefono'] ?? '');
+        $telefonoDigitos = preg_replace('/\D+/', '', $telefono);
+        $fechaValida = DateTime::createFromFormat('Y-m-d', $fechaNacimiento);
 
-            $_SESSION['message'] = "Error al solicitar la cita. Por favor, inténtelo de nuevo.";
-            $_SESSION['message_type'] = "error";
+        $errores = [];
+        if ($slotId <= 0) {
+            $errores[] = 'Selecciona un horario disponible.';
+        }
+        if (!preg_match('/^\d{8}$/', $dni)) {
+            $errores[] = 'El DNI debe tener 8 dígitos.';
+        }
+        if (!$fechaValida || $fechaValida->format('Y-m-d') !== $fechaNacimiento || $fechaNacimiento > date('Y-m-d')) {
+            $errores[] = 'La fecha de nacimiento no es válida.';
+        }
+        if (!in_array($sexo, ['M', 'F'], true)) {
+            $errores[] = 'El sexo debe ser M o F.';
+        }
+        if ($direccion === '' || mb_strlen($direccion) > 255) {
+            $errores[] = 'La dirección es obligatoria.';
+        }
+        if ($telefonoDigitos === null || strlen($telefonoDigitos) < 6 || strlen($telefonoDigitos) > 15) {
+            $errores[] = 'El teléfono no es válido.';
         }
 
+        if ($errores) {
+            $_SESSION['message'] = implode(' ', $errores);
+            $_SESSION['message_type'] = 'error';
+            return false;
+        }
+
+        $appointmentModel = new Appointment();
+        $resultado = $appointmentModel->bookSlot($slotId, [
+            'dni' => htmlspecialchars(strip_tags($dni)),
+            'fecha_nacimiento' => $fechaNacimiento,
+            'sexo' => $sexo,
+            'direccion' => htmlspecialchars(strip_tags($direccion)),
+            'telefono' => htmlspecialchars(strip_tags($telefono)),
+            'usuario_id' => current_patient_id(),
+            'insertar_nombre' => htmlspecialchars(strip_tags($_SESSION['usuario_nombre'] ?? '')),
+        ]);
+
+        if (!empty($resultado['ok'])) {
+            $_SESSION['message'] = "Cita solicitada exitosamente.";
+            $_SESSION['message_type'] = "success";
+            return true;
+        }
+
+        $_SESSION['message'] = $resultado['message'] ?? "Error al solicitar la cita. Por favor, inténtelo de nuevo.";
+        $_SESSION['message_type'] = "error";
         return false;
     }
 

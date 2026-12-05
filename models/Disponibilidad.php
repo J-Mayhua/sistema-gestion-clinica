@@ -10,27 +10,48 @@ class Disponibilidad {
         $this->conn = $database->conectar();
     }
 
-    // Guardar un nuevo horario (evita duplicados)
+    // Guardar un nuevo horario (permite varios por día, sin solapamientos)
     public function guardar($data) {
-        // Verificar si ya existe un horario para esa fecha y doctor
-        $check = "SELECT * FROM " . $this->table . " WHERE doctor_id = ? AND fecha = ?";
-        $stmt = $this->conn->prepare($check);
-        $stmt->execute([$data['doctor_id'], $data['fecha']]);
-        if ($stmt->rowCount() > 0) {
-            return false; // Ya existe un horario para esa fecha
+        $fecha = (string) ($data['fecha'] ?? '');
+        $horaInicio = (string) ($data['hora_inicio'] ?? '');
+        $horaFin = (string) ($data['hora_fin'] ?? '');
+
+        if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $fecha)
+            || !preg_match('/^\d{2}:\d{2}(:\d{2})?$/', $horaInicio)
+            || !preg_match('/^\d{2}:\d{2}(:\d{2})?$/', $horaFin)
+            || $horaInicio >= $horaFin
+            || $horaInicio === '00:00:00'
+            || $fecha < date('Y-m-d')) {
+            return false;
         }
 
-        // Insertar nuevo horario con hora_inicio y hora_fin
+        $check = "SELECT COUNT(*) FROM " . $this->table . "
+                  WHERE doctor_id = ?
+                    AND fecha = ?
+                    AND hora_inicio < ?
+                    AND hora_fin > ?";
+        $stmt = $this->conn->prepare($check);
+        $stmt->execute([(int) $data['doctor_id'], $fecha, $horaFin, $horaInicio]);
+
+        if ((int) $stmt->fetchColumn() > 0) {
+            return false;
+        }
+
         $query = "INSERT INTO " . $this->table . " (doctor_id, fecha, hora_inicio, hora_fin, estado) 
-                  VALUES (:doctor_id, :fecha, :hora_inicio, :hora_fin, :estado)";
+                  VALUES (:doctor_id, :fecha, :hora_inicio, :hora_fin, 'libre')";
         $stmt = $this->conn->prepare($query);
-        return $stmt->execute([
-            ':doctor_id' => $data['doctor_id'],
-            ':fecha' => $data['fecha'],
-            ':hora_inicio' => $data['hora_inicio'],
-            ':hora_fin' => $data['hora_fin'],
-            ':estado' => 'libre'  // Cambiado a 'libre' según tu BD
-        ]);
+
+        try {
+            return $stmt->execute([
+                ':doctor_id' => (int) $data['doctor_id'],
+                ':fecha' => $fecha,
+                ':hora_inicio' => $horaInicio,
+                ':hora_fin' => $horaFin,
+            ]);
+        } catch (PDOException $ex) {
+            error_log('Error al guardar disponibilidad: ' . $ex->getMessage());
+            return false;
+        }
     }
 
     // Obtener un horario por su ID

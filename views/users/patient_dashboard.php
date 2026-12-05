@@ -359,12 +359,9 @@ foreach ($horarios as $horario) {
                                             </div>
                                         </div>
 
-                                        <button class="btn-agendar" onclick="agendarCita(<?= (int) $horario['disponibilidad_id'] ?>)">
-                                          <a href="patient_request_form.php?disponibilidad_id=<?= (int) $horario['disponibilidad_id'] ?>" class="btn-agendar">
-    <i class="fas fa-calendar-plus"></i> Agendar Cita
-</a>
-
-                                        </button>
+                                        <a href="patient_request_form.php?disponibilidad_id=<?= (int) $horario['disponibilidad_id'] ?>" class="btn-agendar">
+                                            <i class="fas fa-calendar-plus"></i> Agendar Cita
+                                        </a>
                                     </div>
                                 <?php endforeach; ?>
                             <?php else: ?>

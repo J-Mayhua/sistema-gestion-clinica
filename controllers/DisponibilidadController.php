@@ -66,7 +66,7 @@ class DisponibilidadController {
         if ($this->model->guardar($data)) {
             echo json_encode(["success" => true, "message" => "Horario guardado exitosamente"]);
         } else {
-            echo json_encode(["success" => false, "message" => "Error: Ya existe un horario para esta fecha o no se pudo guardar"]);
+            echo json_encode(["success" => false, "message" => "El horario se solapa con otro existente o no se pudo guardar"]);
         }
         exit();
     }

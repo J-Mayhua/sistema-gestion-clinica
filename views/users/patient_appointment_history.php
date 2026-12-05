@@ -39,6 +39,7 @@ $appointments = $userController->getPatientAppointmentsByIdd($_SESSION['usuario_
                     <thead>
                         <tr>
                             <th>Fecha de Solicitud</th>
+                            <th>Fecha/Hora de Cita</th>
                             <th>Especialidad</th>
                             <th>Doctor</th>
                             <th>Estado</th>
@@ -48,11 +49,19 @@ $appointments = $userController->getPatientAppointmentsByIdd($_SESSION['usuario_
                     <tbody>
                         <?php foreach ($appointments as $appointment): ?>
                             <tr>
-                                <td><?php echo htmlspecialchars($appointment['fecha_solicitud']); ?></td>
-                                <td><?php echo htmlspecialchars($appointment['especialidad']); ?></td>
-                                <td><?php echo htmlspecialchars($appointment['doctor_id']); ?></td>
+                                <td><?= e($appointment['fecha_solicitud']) ?></td>
+                                <td>
+                                    <?php if (!empty($appointment['cita_fecha'])): ?>
+                                        <?= e(date('d/m/Y', strtotime($appointment['cita_fecha']))) ?>
+                                        <?= e(substr($appointment['hora_inicio'], 0, 5)) ?>-<?= e(substr($appointment['hora_fin'], 0, 5)) ?>
+                                    <?php else: ?>
+                                        Sin horario
+                                    <?php endif; ?>
+                                </td>
+                                <td><?= e($appointment['especialidad']) ?></td>
+                                <td><?= e($appointment['nombre_doctor'] ?? ('Doctor #' . $appointment['doctor_id'])) ?></td>
 
-                                <td class="status-<?php echo strtolower($appointment['estado'] ?? 'pendiente'); ?>">
+                                <td class="status-<?= e(strtolower($appointment['estado'] ?? 'pendiente')) ?>">
                                     <?php echo htmlspecialchars($appointment['estado'] ?? 'Pendiente'); ?>
                                 </td>
                                 <td>

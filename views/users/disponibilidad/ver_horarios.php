@@ -530,10 +530,10 @@ $horarios = $disponibilidadModel->getDisponiblesParaPacientes();
         // Función para agendar cita
         function agendarCita(disponibilidadId) {
             // Verificar si el usuario está logueado
-            <?php if (!isset($_SESSION['user_id']) && !isset($_SESSION['paciente_id'])): ?>
+            <?php if (!is_patient()): ?>
                 mostrarMensaje('⚠️ Debes iniciar sesión para agendar una cita.', 'error');
                 setTimeout(() => {
-                    window.location.href = '/clinica1/views/users/login.php';
+                    window.location.href = '<?= e(app_url('views/users/login_register.php')) ?>';
                 }, 2000);
                 return;
             <?php endif; ?>
@@ -542,10 +542,9 @@ $horarios = $disponibilidadModel->getDisponiblesParaPacientes();
                 // Aquí puedes redirigir a la página de agendamiento o hacer una petición AJAX
                 mostrarMensaje('⏳ Procesando tu solicitud...', 'success');
                 
-                // Simulación de redirección (ajusta según tu estructura)
                 setTimeout(() => {
-                    window.location.href = `/clinica1/views/users/citas/agendar.php?disponibilidad_id=${disponibilidadId}`;
-                }, 1500);
+                    window.location.href = '<?= e(app_url('views/users/patient_request_form.php')) ?>?disponibilidad_id=' + encodeURIComponent(disponibilidadId);
+                }, 800);
             }
         }
 

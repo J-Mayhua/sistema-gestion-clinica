@@ -9,21 +9,21 @@ class AppointmentController {
         csrf_require();
 
         $appointment = new Appointment();
-        $appointment->dni = htmlspecialchars(strip_tags($_POST['dni'] ?? ''));
-        $appointment->fecha_nacimiento = htmlspecialchars(strip_tags($_POST['fecha_nacimiento'] ?? ''));
-        $appointment->sexo = htmlspecialchars(strip_tags($_POST['sexo'] ?? ''));
-        $appointment->direccion = htmlspecialchars(strip_tags($_POST['direccion'] ?? ''));
-        $appointment->telefono = htmlspecialchars(strip_tags($_POST['telefono'] ?? ''));
-        $appointment->especialidad = htmlspecialchars(strip_tags($_POST['especialidad'] ?? ''));
-        $appointment->usuario_id = current_patient_id();
-        $appointment->doctor_id = (int) ($_POST['doctor_id'] ?? 0);
-        $appointment->insertar_nombre = $_SESSION['usuario_nombre'] ?? '';
+        $resultado = $appointment->bookSlot((int) ($_POST['disponibilidad_id'] ?? 0), [
+            'dni' => htmlspecialchars(strip_tags($_POST['dni'] ?? '')),
+            'fecha_nacimiento' => htmlspecialchars(strip_tags($_POST['fecha_nacimiento'] ?? '')),
+            'sexo' => htmlspecialchars(strip_tags($_POST['sexo'] ?? '')),
+            'direccion' => htmlspecialchars(strip_tags($_POST['direccion'] ?? '')),
+            'telefono' => htmlspecialchars(strip_tags($_POST['telefono'] ?? '')),
+            'usuario_id' => current_patient_id(),
+            'insertar_nombre' => htmlspecialchars(strip_tags($_SESSION['usuario_nombre'] ?? '')),
+        ]);
 
-        if ($appointment->create()) {
-            json_response(["message" => "Cita creada correctamente."]);
+        if (!empty($resultado['ok'])) {
+            json_response(["message" => "Cita creada correctamente.", "cita_id" => $resultado['cita_id']]);
         }
 
-        json_response(["message" => "No se pudo crear la cita."], 422);
+        json_response(["message" => $resultado['message'] ?? "No se pudo crear la cita."], 422);
     }
 
     public function getAppointments() {
