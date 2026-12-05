@@ -12,38 +12,7 @@
 
 </head>
 <body>
-     <!--
-    <h1>Bienvenida a mi mundo</h1>-->
-    <!--Header - menu-->
-    <header>
-            
-    <div class="hora">HORARIO: LUNES A VIERNES - 9am a 7pm / SÁBADOS - 9am a 1pm</div>
-    <div class="header-content">
-    <div class="logo">
-        <img src="../../assets/images/tarjeta.jpg" alt="Logo" class="logo-img" width="80" height="80">
-        <a href="../../index.php"> <h1>Happy<b>Dent</b></h1></a>
-    </div>
-                
-    <div class="menu" id="show-menu">
-                <nav>
-                    <ul>
-                    <li><a href="../../index.php"><div class="icon-square"><i class="fas fa-home"></i></div> INICIO</a></li>
-                   <li><a href="../especialidades/especialidades.php"><div class="icon-square"><i class="fab fa-youtube"></i></div> ESPECIALIDADES</a></li>
-
-<li><a href="../doctor/login.php"><div class="icon-square"><i class="fas fa-headset"></i></div> DOCTOR</a></li>
-<li><a href="../users/login_register.php"><div class="icon-square"><i class="fas fa-home"></i></div> ACCEDER</a></li>
-
-                        
-
-                        
-                    </ul>
-                </nav>
-            </div>
-        </div>
-        <div id="icon-menu">
-            <i class="fas fa-bars"></i>
-        </div>
-    </header>
+    <?php $headerVariant = 'public'; include __DIR__ . '/../cabecera/cabecera.php'; ?>
    <!--Portada-->
    <div class="container-all" id="move-content">
 
