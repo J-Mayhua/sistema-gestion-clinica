@@ -50,6 +50,38 @@
             });
         }
 
+        var userMenu = document.querySelector("[data-user-menu]");
+
+        if (userMenu) {
+            var userToggle = userMenu.querySelector(".user-menu-toggle");
+            var closeUserMenu = function () {
+                userMenu.classList.remove("is-open");
+                if (userToggle) {
+                    userToggle.setAttribute("aria-expanded", "false");
+                }
+            };
+
+            if (userToggle) {
+                userToggle.addEventListener("click", function (event) {
+                    event.stopPropagation();
+                    var open = userMenu.classList.toggle("is-open");
+                    userToggle.setAttribute("aria-expanded", open ? "true" : "false");
+                });
+            }
+
+            document.addEventListener("click", function (event) {
+                if (!userMenu.contains(event.target)) {
+                    closeUserMenu();
+                }
+            });
+
+            document.addEventListener("keydown", function (event) {
+                if (event.key === "Escape") {
+                    closeUserMenu();
+                }
+            });
+        }
+
         var dialog = document.getElementById("confirm-dialog");
         var pendingForm = null;
 
