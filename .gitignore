@@ -48,6 +48,7 @@ logs/
 *.sql
 !database/schema.sql
 !database/seed_demo.sql
+!database/migrations/*.sql
 db_backup/
 SQL/
 
