@@ -17,6 +17,28 @@ class Appointment {
     public $insertar_nombre;
     public $estado;
 
+    public static function estadosValidos(): array
+    {
+        return ['Pendiente', 'Confirmada', 'Cancelada', 'Completada'];
+    }
+
+    public static function transicionesPermitidas(string $estado): array
+    {
+        switch ($estado) {
+            case 'Pendiente':
+                return ['Confirmada', 'Cancelada'];
+            case 'Confirmada':
+                return ['Completada', 'Cancelada'];
+            default:
+                return [];
+        }
+    }
+
+    public static function transicionValida(string $desde, string $hacia): bool
+    {
+        return in_array($hacia, self::transicionesPermitidas($desde), true);
+    }
+
     public function __construct() {
         $database = new Conexion();
         $this->conn = $database->conectar();
@@ -153,12 +175,16 @@ class Appointment {
     }
 
     public function cancelAppointment($appointmentId) {
-        $query = "UPDATE " . $this->table . " SET estado = 'Cancelada' WHERE cita_id = :cita_id";
-        $stmt = $this->conn->prepare($query);
-        $stmt->bindParam(":cita_id", $appointmentId);
-        return $stmt->execute();
+        return $this->updateStatus((int) $appointmentId, 'Cancelada');
     }
+
     public function updateStatus($cita_id, $nuevo_estado) {
+        $actual = $this->getAppointmentById((int) $cita_id);
+
+        if (!$actual || !self::transicionValida($actual['estado'], (string) $nuevo_estado)) {
+            return false;
+        }
+
         $query = "UPDATE " . $this->table . " SET estado = :estado WHERE cita_id = :cita_id";
         $stmt = $this->conn->prepare($query);
         $stmt->bindParam(":estado", $nuevo_estado);

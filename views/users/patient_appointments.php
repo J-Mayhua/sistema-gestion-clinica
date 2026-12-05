@@ -70,10 +70,9 @@ $appointments = $doctorController->getAppointmentsByDoctorId($doctor_id);
                                         <?= csrf_field() ?>
                                         <input type="hidden" name="appointment_id" value="<?= e($appointment['cita_id']) ?>">
                                         <select name="status" onchange="updateAppointmentStatus(this, <?= (int) $appointment['cita_id'] ?>)">
-                                            <option value="Pendiente" <?= $appointment['estado'] === 'Pendiente' ? 'selected' : '' ?>>Pendiente</option>
-                                            <option value="Confirmada" <?= $appointment['estado'] === 'Confirmada' ? 'selected' : '' ?>>Confirmada</option>
-                                            <option value="Completada" <?= $appointment['estado'] === 'Completada' ? 'selected' : '' ?>>Completada</option>
-                                            <option value="Cancelada" <?= $appointment['estado'] === 'Cancelada' ? 'selected' : '' ?>>Cancelada</option>
+                                            <?php foreach (array_unique(array_merge([$appointment['estado']], Appointment::transicionesPermitidas($appointment['estado']))) as $estado): ?>
+                                                <option value="<?= e($estado) ?>" <?= $appointment['estado'] === $estado ? 'selected' : '' ?>><?= e($estado) ?></option>
+                                            <?php endforeach; ?>
                                         </select>
                                     </form>
                                 </td>

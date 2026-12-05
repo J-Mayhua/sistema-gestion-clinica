@@ -130,6 +130,11 @@ class DoctorController {
             exit('Acceso denegado.');
         }
 
+        if (!in_array($status, Appointment::estadosValidos(), true)
+            || !Appointment::transicionValida($appointment['estado'], $status)) {
+            return false;
+        }
+
         try {
             if ($status === 'Cancelada') {
                 return $this->appointmentModel->cancelAppointment((int) $appointmentId);

@@ -129,7 +129,7 @@ if ($appointment['usuario_id'] != $_SESSION['usuario_id']) {
             <p><strong>Dirección:</strong> <?php echo htmlspecialchars($appointment['direccion']); ?></p>
             <p><strong>Teléfono:</strong> <?php echo htmlspecialchars($appointment['telefono']); ?></p>
 
-            <?php if (($appointment['estado'] ?? 'Pendiente') == 'Pendiente'): ?>
+            <?php if (Appointment::transicionValida($appointment['estado'] ?? 'Pendiente', 'Cancelada')): ?>
                 <form action="cancel_appointment.php" method="post" onsubmit="return confirm('¿Estás seguro de que quieres cancelar esta cita?');">
                     <?= csrf_field() ?>
                     <input type="hidden" name="id" value="<?= e($appointment['cita_id']) ?>">

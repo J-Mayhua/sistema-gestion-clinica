@@ -57,7 +57,7 @@ $appointments = $userController->getPatientAppointmentsByIdd($_SESSION['usuario_
                                 </td>
                                 <td>
                                     <a href="view_appointment.php?id=<?= e($appointment['cita_id']) ?>">Ver Detalles</a>
-                                    <?php if (($appointment['estado'] ?? 'Pendiente') == 'Pendiente'): ?>
+                                    <?php if (Appointment::transicionValida($appointment['estado'] ?? 'Pendiente', 'Cancelada')): ?>
                                         <form action="cancel_appointment.php" method="post" style="display:inline;" onsubmit="return confirm('¿Estás seguro de que quieres cancelar esta cita?');">
                                             <?= csrf_field() ?>
                                             <input type="hidden" name="id" value="<?= e($appointment['cita_id']) ?>">
