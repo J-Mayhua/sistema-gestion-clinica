@@ -14,15 +14,10 @@ $appointments = $doctorController->getAppointmentsByDoctorId(current_doctor_id()
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gestión de Citas</title>
     <link rel="stylesheet" href="../../assets/css/doctor_styles.css">
+    <link rel="stylesheet" href="<?= e(app_url('assets/css/base.css')) ?>">
 </head>
 <body>
-    <header>
-        <h1>Gestión de Citas</h1>
-        <nav>
-            <a href="dashboard.php">Inicio</a>
-            <a href="logout.php">Salir</a>
-        </nav>
-    </header>
+    <?php $headerVariant = 'doctor'; include __DIR__ . '/../cabecera/cabecera.php'; ?>
     <main>
         <section>
             <h2>Mis Citas</h2>
@@ -74,5 +69,6 @@ $appointments = $doctorController->getAppointmentsByDoctorId(current_doctor_id()
             <?php endif; ?>
         </section>
     </main>
+    <?php include __DIR__ . '/../cabecera/pie.php'; ?>
 </body>
 </html>

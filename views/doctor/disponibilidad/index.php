@@ -11,6 +11,7 @@ $doctor_name = $_SESSION['doctor_name'];
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gestión de Mi Disponibilidad - Doctor</title>
     <link rel="stylesheet" href="<?= e(app_url('assets/css/disponibilidaddoctor.css')) ?>">
+    <link rel="stylesheet" href="<?= e(app_url('assets/css/base.css')) ?>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
         @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap");
@@ -67,16 +68,7 @@ $doctor_name = $_SESSION['doctor_name'];
 </head>
 <body>
     <!-- Header del Doctor -->
-    <header class="doctor-header">
-        <h1>Bienvenido, Dr. <?php echo htmlspecialchars($doctor_name); ?></h1>
-        <nav class="doctor-nav">
-                  <a href="<?= e(app_url('views/doctor/doctor_appointments.php')) ?>"><i class="fas fa-list"></i> Mis Citas</a>
-            <a href="<?= e(app_url('views/users/patient_appointments.php')) ?>"><i class="fas fa-users"></i> Pacientes</a>
-            <a href="<?= e(app_url('controllers/DisponibilidadController.php')) ?>">Gestionar Horarios</a>
-            <a href="<?= e(app_url('views/doctor/logout.php')) ?>"><i class="fas fa-sign-out-alt"></i> SALIR</a>
-        </nav>
-        </nav>
-    </header>
+    <?php $headerVariant = 'doctor'; include __DIR__ . '/../cabecera/cabecera.php'; ?>
 
     <!-- Contenido de Disponibilidad -->
     <div class="container">
@@ -326,5 +318,6 @@ window.onload = function() {
     cargarHorarios();
 };
     </script>
+    <?php include __DIR__ . '/../cabecera/pie.php'; ?>
 </body>
 </html>

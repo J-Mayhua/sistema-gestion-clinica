@@ -14,16 +14,10 @@ $patients = $doctorController->getPatients();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lista de Pacientes</title>
     <link rel="stylesheet" href="../../assets/css/doctor_styles.css">
+    <link rel="stylesheet" href="<?= e(app_url('assets/css/base.css')) ?>">
 </head>
 <body>
-    <header>
-        <h1>Lista de Pacientes</h1>
-        <nav>
-            <a href="dashboard.php">Inicio</a>
-            <a href="doctor_appointments.php">Citas</a>
-            <a href="logout.php">Salir</a>
-        </nav>
-    </header>
+    <?php $headerVariant = 'doctor'; include __DIR__ . '/../cabecera/cabecera.php'; ?>
     <main>
         <h2>Pacientes con citas</h2>
         <?php if (empty($patients)): ?>
@@ -53,5 +47,6 @@ $patients = $doctorController->getPatients();
             </table>
         <?php endif; ?>
     </main>
+    <?php include __DIR__ . '/../cabecera/pie.php'; ?>
 </body>
 </html>

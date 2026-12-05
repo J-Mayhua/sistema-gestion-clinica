@@ -21,16 +21,10 @@ $appointments = $doctorController->getAppointmentsByDoctorId($doctor_id);
     <title>Mis Citas</title>
     <link rel="stylesheet" href="../../assets/css/doctor_styles.css">
     <link rel="stylesheet" href="../../assets/css/docestilos.css">
+    <link rel="stylesheet" href="<?= e(app_url('assets/css/base.css')) ?>">
 </head>
 <body>
-    <header>
-        <h1>Historial de Citas</h1>
-        <nav>
-            <a href="../doctor/dashboard.php"><i class="fas fa-home"></i> INICIO</a>
-            <a href="../users/patient_appointments.php"><i class="fas fa-list"></i> Historia de Citas del Paciente</a>
-            <a href="../doctor/logout.php"><i class="fas fa-sign-out-alt"></i> SALIR</a>
-        </nav>
-    </header>
+    <?php $headerVariant = 'doctor'; include __DIR__ . '/../cabecera/cabecera.php'; ?>
     <main>
         <section>
             <h2>Lista de Citas</h2>
@@ -110,5 +104,6 @@ $appointments = $doctorController->getAppointmentsByDoctorId($doctor_id);
             xhr.send("appointment_id=" + encodeURIComponent(appointmentId) + "&status=" + encodeURIComponent(status) + "&_csrf=<?= e(csrf_token()) ?>");
         }
     </script>
+    <?php include __DIR__ . '/../cabecera/pie.php'; ?>
 </body>
 </html>

@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap");
+﻿@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap");
 
 :root {
     color-scheme: light;
@@ -19,6 +19,7 @@
     --teal-700: #107d91;
     --teal-800: #0a5a68;
     --gold-soft: #fbf3dc;
+    --gold-light: #f0d27a;
     --blue-50: #eff6ff;
     --blue-100: #dbeafe;
     --blue-500: #3b82f6;
@@ -414,39 +415,42 @@ ol {
 
 .site-footer {
     margin-top: auto;
-    padding-block: clamp(2.5rem, 5vw, 4rem) 1.5rem;
-    background:
-        radial-gradient(circle at top left, rgba(20, 184, 166, 0.16), transparent 32rem),
-        var(--slate-900);
-    color: var(--slate-300);
+    padding-block: 48px 24px;
+    border-top: 1px solid var(--gold);
+    background: var(--teal-800);
+    color: #e6f2f3;
 }
 
 .footer-grid {
     display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr 1fr;
-    gap: 2rem;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 32px;
 }
 
 .footer-brand {
-    max-width: 22rem;
+    max-width: 24rem;
 }
 
 .footer-brand .brand {
+    margin-bottom: 16px;
     color: #fff;
-    margin-bottom: 1rem;
 }
 
 .footer-brand .brand-mark {
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    background: rgba(255, 255, 255, 0.12);
     box-shadow: none;
+    color: #fff;
 }
 
 .footer-brand p {
-    color: var(--slate-400);
+    color: #cfe3e5;
     font-size: 0.94rem;
+    line-height: 1.6;
 }
 
 .footer-title {
-    margin-bottom: 1rem;
+    margin-bottom: 16px;
     color: #fff;
     font-family: var(--font-body);
     font-size: 0.8rem;
@@ -458,7 +462,7 @@ ol {
 .footer-links,
 .footer-contact {
     display: grid;
-    gap: 0.55rem;
+    gap: 8px;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -466,36 +470,38 @@ ol {
 
 .footer-links a,
 .footer-contact a {
-    color: var(--slate-300);
+    color: #d7e7e9;
     font-size: 0.94rem;
 }
 
 .footer-links a:hover,
-.footer-contact a:hover {
-    color: var(--teal-200);
+.footer-contact a:hover,
+.footer-bottom a:hover {
+    color: var(--gold-light);
 }
 
 .footer-contact li {
     display: flex;
     align-items: flex-start;
-    gap: 0.55rem;
+    gap: 8px;
+    color: #d7e7e9;
     font-size: 0.94rem;
 }
 
 .footer-contact .icon {
-    margin-top: 0.2rem;
-    color: var(--teal-300, #5eead4);
+    margin-top: 2px;
+    color: #a9cfd3;
 }
 
 .footer-bottom {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: 0.75rem;
-    margin-top: 3rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid rgba(148, 163, 184, 0.2);
-    color: var(--slate-400);
+    gap: 8px;
+    margin-top: 32px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    color: #cfe3e5;
     font-size: 0.85rem;
 }
 
@@ -1096,7 +1102,7 @@ ol {
 
 @media (max-width: 1024px) {
     .footer-grid {
-        grid-template-columns: 1.5fr 1fr 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .grid-4 {
@@ -1162,11 +1168,7 @@ ol {
     }
 
     .footer-grid {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .footer-brand {
-        grid-column: 1 / -1;
+        grid-template-columns: 1fr;
     }
 
     .grid-2,
@@ -1232,3 +1234,4 @@ ol {
     border-radius: 8px;
     background: #000000;
 }
+
