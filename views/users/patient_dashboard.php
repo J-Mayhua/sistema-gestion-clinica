@@ -137,7 +137,7 @@ $headerVariant = 'patient';
                     <h2>¿Necesitas ayuda?</h2>
                     <p>Si tienes dudas sobre tu cita, comunícate con la clínica en horario de atención.</p>
                     <ul class="info-list">
-                        <li><?= hd_icon('phone', 'icon-sm') ?><a href="tel:+51900000000">900 000 000</a></li>
+                        <li><?= hd_icon('phone', 'icon-sm') ?><a href="tel:+51900000000">925 857 041</a></li>
                         <li><?= hd_icon('clock', 'icon-sm') ?><span>Lun a vie 09:00–19:00</span></li>
                         <li><?= hd_icon('mail', 'icon-sm') ?><a href="mailto:contacto@happydent.example">contacto@happydent.example</a></li>
                     </ul>
