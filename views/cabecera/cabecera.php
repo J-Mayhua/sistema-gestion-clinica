@@ -13,11 +13,34 @@ $nosotrosActivo = $activo('nosotros');
 $doctorActivo = $activo('views/doctor/') || $activo('DisponibilidadController.php');
 
 $esDoctor = is_doctor();
+$esPaciente = !$esDoctor && is_patient();
 $doctorUrl = $esDoctor ? app_url('views/doctor/dashboard.php') : app_url('views/doctor/login.php');
-// Paciente con sesión: va a su panel. Sin sesión: va al acceso.
-$reservarUrl = is_patient()
-    ? app_url('views/users/patient_dashboard.php')
+$reservarUrl = $esPaciente
+    ? app_url('views/users/patient_request_form.php')
     : app_url('views/users/login_register.php');
+
+$pacientePanelUrl = app_url('views/users/patient_dashboard.php');
+$pacienteHistorialUrl = app_url('views/users/patient_appointment_history.php');
+$pacienteLogoutUrl = app_url('views/users/logout.php');
+$doctorPanelUrl = app_url('views/doctor/dashboard.php');
+$doctorCitasUrl = app_url('views/doctor/doctor_appointments.php');
+$doctorDisponibilidadUrl = app_url('controllers/DisponibilidadController.php');
+$doctorPacientesUrl = app_url('views/doctor/doctor_patient_list.php');
+$doctorLogoutUrl = app_url('views/doctor/logout.php');
+
+$pacientePanelActivo = $activo('views/users/patient_dashboard.php')
+    || $activo('views/users/view_appointment.php')
+    || $activo('views/users/cancel_appointment.php');
+$pacienteReservaActivo = $activo('views/users/patient_request_form.php')
+    || $activo('views/users/disponibilidad/ver_horarios.php');
+$pacienteHistorialActivo = $activo('views/users/patient_appointment_history.php');
+$doctorPanelActivo = $activo('views/doctor/dashboard.php');
+$doctorCitasActivo = $activo('views/doctor/doctor_appointments.php')
+    || $activo('views/users/patient_appointments.php')
+    || ($esDoctor && $activo('views/users/edit_appointment.php'));
+$doctorDisponibilidadActivo = $activo('DisponibilidadController.php')
+    || $activo('views/doctor/disponibilidad/');
+$doctorPacientesActivo = $activo('views/doctor/doctor_patient_list.php');
 ?>
 <header>
     <div class="hora">Lun a Vie 9am–7pm · Sáb 9am–1pm</div>
@@ -35,21 +58,55 @@ $reservarUrl = is_patient()
         <div class="menu">
             <nav aria-label="Navegación principal">
                 <ul>
-                    <li class="<?= $inicioActivo ? 'menu-selected' : '' ?>">
-                        <a href="<?= e(app_url('index.php')) ?>">Inicio</a>
-                    </li>
-                    <li class="<?= $especialidadesActivo ? 'menu-selected' : '' ?>">
-                        <a href="<?= e(app_url('views/especialidades/especialidades.php')) ?>">Especialidades</a>
-                    </li>
-                    <li class="<?= $nosotrosActivo ? 'menu-selected' : '' ?>">
-                        <a href="<?= e(app_url('views/nosotros/nosotros.php')) ?>">Nosotros</a>
-                    </li>
-                    <li class="<?= $doctorActivo ? 'menu-selected' : '' ?>">
-                        <a href="<?= e($doctorUrl) ?>">Doctor</a>
-                    </li>
-                    <li>
-                        <a class="btn-reservar" href="<?= e($reservarUrl) ?>">Reservar cita</a>
-                    </li>
+                    <?php if ($esDoctor): ?>
+                        <li class="<?= $doctorPanelActivo ? 'menu-selected' : '' ?>">
+                            <a href="<?= e($doctorPanelUrl) ?>">Panel</a>
+                        </li>
+                        <li class="<?= $doctorCitasActivo ? 'menu-selected' : '' ?>">
+                            <a href="<?= e($doctorCitasUrl) ?>">Citas</a>
+                        </li>
+                        <li class="<?= $doctorDisponibilidadActivo ? 'menu-selected' : '' ?>">
+                            <a href="<?= e($doctorDisponibilidadUrl) ?>">Disponibilidad</a>
+                        </li>
+                        <li class="<?= $doctorPacientesActivo ? 'menu-selected' : '' ?>">
+                            <a href="<?= e($doctorPacientesUrl) ?>">Pacientes</a>
+                        </li>
+                        <li>
+                            <a href="<?= e($doctorLogoutUrl) ?>">Cerrar sesión</a>
+                        </li>
+                    <?php elseif ($esPaciente): ?>
+                        <li class="<?= $pacientePanelActivo ? 'menu-selected' : '' ?>">
+                            <a href="<?= e($pacientePanelUrl) ?>">Mi panel</a>
+                        </li>
+                        <li class="<?= $pacienteHistorialActivo ? 'menu-selected' : '' ?>">
+                            <a href="<?= e($pacienteHistorialUrl) ?>">Mis citas</a>
+                        </li>
+                        <li class="<?= $especialidadesActivo ? 'menu-selected' : '' ?>">
+                            <a href="<?= e(app_url('views/especialidades/especialidades.php')) ?>">Especialidades</a>
+                        </li>
+                        <li class="<?= $pacienteReservaActivo ? 'menu-selected' : '' ?>">
+                            <a class="btn-reservar" href="<?= e($reservarUrl) ?>">Reservar cita</a>
+                        </li>
+                        <li>
+                            <a href="<?= e($pacienteLogoutUrl) ?>">Cerrar sesión</a>
+                        </li>
+                    <?php else: ?>
+                        <li class="<?= $inicioActivo ? 'menu-selected' : '' ?>">
+                            <a href="<?= e(app_url('index.php')) ?>">Inicio</a>
+                        </li>
+                        <li class="<?= $especialidadesActivo ? 'menu-selected' : '' ?>">
+                            <a href="<?= e(app_url('views/especialidades/especialidades.php')) ?>">Especialidades</a>
+                        </li>
+                        <li class="<?= $nosotrosActivo ? 'menu-selected' : '' ?>">
+                            <a href="<?= e(app_url('views/nosotros/nosotros.php')) ?>">Nosotros</a>
+                        </li>
+                        <li class="<?= $doctorActivo ? 'menu-selected' : '' ?>">
+                            <a href="<?= e($doctorUrl) ?>">Doctor</a>
+                        </li>
+                        <li>
+                            <a class="btn-reservar" href="<?= e($reservarUrl) ?>">Reservar cita</a>
+                        </li>
+                    <?php endif; ?>
                 </ul>
             </nav>
         </div>
