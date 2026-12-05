@@ -1,35 +1,49 @@
-<?php require_once __DIR__ . '/../../config/bootstrap.php'; ?>
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Footer - HappyDent</title>
-    
-    <link rel="stylesheet" href="<?= e(app_url('assets/css/pie.css')) ?>">   
-   
-    <!-- Font Awesome for icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-</head>
-<body>    
-    <!-- Footer -->
-    <div class="container-footer">
-        <footer>
-            <div class="redes-footer">
-                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f icon-redes-footer"></i></a>
-                <a href="#" aria-label="Google Plus"><i class="fab fa-google-plus-g icon-redes-footer"></i></a>
-                <a href="#" aria-label="Instagram"><i class="fab fa-instagram icon-redes-footer"></i></a>
-                <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp icon-redes-footer"></i></a>
-            </div>
+<?php
+require_once __DIR__ . '/../../config/bootstrap.php';
+require_once __DIR__ . '/../partials/icons.php';
+?>
+<footer class="site-footer">
+    <div class="container footer-grid">
+        <div class="footer-brand">
+            <a class="brand" href="<?= e(app_url('index.php')) ?>" aria-label="HappyDent, ir al inicio">
+                <span class="brand-mark"><?= hd_icon('tooth') ?></span>
+                <span class="brand-text">Happy<strong>Dent</strong></span>
+            </a>
+            <p>Odontología cercana, clara y profesional. Un proyecto de portafolio con datos y contacto de ejemplo.</p>
+        </div>
 
-            <hr>
-            <h4>UBÍCANOS EN:<br>
-            Av. Ejemplo 123 - Ciudad Demo<br>
-            CONTACTOS:<br>
-            CEL: 900 000 000<br>
-            WHATSAPP: 900 000 000</h4>
-            <p class="copyright">© <span id="current-year">2025</span> HappyDent - Todos los derechos reservados</p>
-        </footer>
+        <div>
+            <h2 class="footer-title">Clínica</h2>
+            <ul class="footer-links">
+                <li><a href="<?= e(app_url('index.php')) ?>">Inicio</a></li>
+                <li><a href="<?= e(app_url('views/especialidades/especialidades.php')) ?>">Especialidades</a></li>
+                <li><a href="<?= e(app_url('views/nosotros/nosotros.php')) ?>">Nosotros</a></li>
+                <li><a href="<?= e(app_url('views/users/login_register.php')) ?>">Reservar cita</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h2 class="footer-title">Contacto</h2>
+            <ul class="footer-contact">
+                <li><?= hd_icon('map-pin', 'icon-sm') ?><span>Av. Ejemplo 123, Ciudad Demo</span></li>
+                <li><?= hd_icon('phone', 'icon-sm') ?><a href="tel:+51900000000">900 000 000</a></li>
+                <li><?= hd_icon('mail', 'icon-sm') ?><a href="mailto:contacto@happydent.example">contacto@happydent.example</a></li>
+                <li><?= hd_icon('whatsapp', 'icon-sm') ?><span>WhatsApp: 900 000 000</span></li>
+            </ul>
+        </div>
+
+        <div>
+            <h2 class="footer-title">Horario</h2>
+            <ul class="footer-contact">
+                <li><?= hd_icon('clock', 'icon-sm') ?><span>Lunes a viernes<br>09:00 a 19:00</span></li>
+                <li><?= hd_icon('calendar', 'icon-sm') ?><span>Sábados<br>09:00 a 13:00</span></li>
+            </ul>
+        </div>
     </div>
-</body>
-</html>
+
+    <div class="container footer-bottom">
+        <p>© <span id="current-year">2026</span> HappyDent. Todos los derechos reservados.</p>
+        <p>Datos de contacto ficticios para fines de portafolio.</p>
+    </div>
+</footer>
+<script src="<?= e(app_url('assets/js/ui.js')) ?>" defer></script>

@@ -8,6 +8,7 @@
    
     <link rel="stylesheet" href="../../assets/css/nosotros.css"> 
     <link rel="stylesheet" href="../../assets/css/mision.css"> 
+    <link rel="stylesheet" href="<?= e(app_url('assets/css/base.css')) ?>">
 
 </head>
 <body>
@@ -75,6 +76,6 @@
 
 
     <a href="<?= e(app_url('views/users/logout.php')) ?>">Cerrar sesión</a>
+<?php include __DIR__ . '/../cabecera/pie.php'; ?>
 </body>
 </html>
-<?php include '../cabecera/pie.php'; ?>

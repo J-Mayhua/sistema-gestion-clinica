@@ -1,0 +1,111 @@
+.page-hero {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(3.5rem, 8vw, 6rem);
+    background:
+        radial-gradient(circle at 85% 20%, rgba(59, 130, 246, 0.2), transparent 26rem),
+        radial-gradient(circle at 10% 80%, rgba(20, 184, 166, 0.2), transparent 24rem),
+        linear-gradient(135deg, var(--teal-800), var(--slate-900));
+    color: #fff;
+}
+
+.page-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: linear-gradient(to bottom, #000, transparent 85%);
+    pointer-events: none;
+}
+
+.page-hero .container {
+    position: relative;
+    z-index: 1;
+}
+
+.page-hero h1 {
+    max-width: 48rem;
+    color: #fff;
+}
+
+.page-hero .lead {
+    max-width: 42rem;
+    color: var(--slate-300);
+}
+
+.page-hero .eyebrow {
+    color: var(--teal-200);
+}
+
+.specialty-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.specialty-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    background: #fff;
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.specialty-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--teal-200);
+    box-shadow: var(--shadow-md);
+}
+
+.specialty-media {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--teal-50);
+}
+
+.specialty-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.specialty-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding: 1.25rem;
+}
+
+.specialty-body h2 {
+    margin-bottom: 0;
+    font-size: 1.2rem;
+}
+
+.specialty-body p {
+    flex: 1;
+    margin-bottom: 0.5rem;
+    color: var(--ink-soft);
+    font-size: 0.92rem;
+    line-height: 1.65;
+}
+
+.specialty-body .btn {
+    align-self: flex-start;
+}
+
+@media (max-width: 1024px) {
+    .specialty-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 720px) {
+    .specialty-grid {
+        grid-template-columns: 1fr;
+    }
+}
