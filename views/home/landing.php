@@ -2,9 +2,7 @@
 require_once __DIR__ . '/../../config/bootstrap.php';
 require_once __DIR__ . '/../partials/icons.php';
 
-$videoId = '';
-$videoTitle = 'Presentación de HappyDent';
-$videoPoster = app_url('assets/images/clini.jpg');
+$videoFile = __DIR__ . '/../../assets/video/inicio.mp4';
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -67,27 +65,15 @@ $videoPoster = app_url('assets/images/clini.jpg');
         </div>
     </section>
 
-    <section class="section section--tight" aria-labelledby="video-title">
-        <div class="container video-layout">
-            <div>
-                <span class="eyebrow">Presentación</span>
-                <h2 id="video-title">Conoce HappyDent en un minuto</h2>
-                <p class="lead">Un recorrido breve por la clínica, la forma de atención y lo que puedes esperar antes de tu primera cita.</p>
+    <?php if (is_file($videoFile)): ?>
+        <section class="section section--tight video-section" aria-label="Presentación de la clínica">
+            <div class="container">
+                <video src="<?= e(app_url('assets/video/inicio.mp4')) ?>" autoplay muted loop playsinline preload="metadata" aria-label="Recorrido breve por la clínica HappyDent"></video>
             </div>
-            <div class="video-media">
-                <!-- Para activar el video, asigna el ID de YouTube a $videoId. El iframe usa youtube-nocookie y carga diferida. -->
-                <img src="<?= e($videoPoster) ?>" alt="<?= e($videoTitle) ?>" loading="lazy" decoding="async">
-                <?php if ($videoId !== ''): ?>
-                    <iframe src="https://www.youtube-nocookie.com/embed/<?= e($videoId) ?>?rel=0" title="<?= e($videoTitle) ?>" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-                <?php else: ?>
-                    <div class="video-placeholder">
-                        <strong>Video pendiente</strong>
-                        <span>Asigna el ID en <code>$videoId</code> para mostrar el reproductor.</span>
-                    </div>
-                <?php endif; ?>
-            </div>
-        </div>
-    </section>
+        </section>
+    <?php else: ?>
+        <!-- Falta assets/video/inicio.mp4. Copia allí el video corto en bucle; la sección se ocultará mientras no exista. -->
+    <?php endif; ?>
 
     <section class="section" id="servicios" aria-labelledby="services-title">
         <div class="container">
@@ -209,5 +195,31 @@ $videoPoster = app_url('assets/images/clini.jpg');
 </main>
 
 <?php include __DIR__ . '/../cabecera/pie.php'; ?>
+<script>
+(function () {
+    var video = document.querySelector(".video-section video");
+    var query = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    if (!video || !query) {
+        return;
+    }
+
+    var sync = function () {
+        if (query.matches) {
+            video.removeAttribute("autoplay");
+            video.pause();
+        } else {
+            video.setAttribute("autoplay", "");
+            video.play().catch(function () {});
+        }
+    };
+
+    sync();
+
+    if (query.addEventListener) {
+        query.addEventListener("change", sync);
+    }
+})();
+</script>
 </body>
 </html>
