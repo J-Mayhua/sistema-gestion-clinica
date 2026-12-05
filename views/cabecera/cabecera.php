@@ -12,60 +12,69 @@ $especialidadesActivo = $activo('especialidades');
 $nosotrosActivo = $activo('nosotros');
 $doctorActivo = $activo('views/doctor/') || $activo('DisponibilidadController.php');
 
-$conSesion = is_patient() || is_doctor();
 $esDoctor = is_doctor();
-$nombreUsuario = $esDoctor
-    ? trim((string) ($_SESSION['doctor_name'] ?? ''))
-    : trim((string) ($_SESSION['usuario_nombre'] ?? ''));
-$nombreUsuario = $nombreUsuario !== '' ? $nombreUsuario : 'Mi cuenta';
-$panelUrl = $esDoctor ? app_url('views/doctor/dashboard.php') : app_url('views/users/patient_dashboard.php');
-$logoutUrl = $esDoctor ? app_url('views/doctor/logout.php') : app_url('views/users/logout.php');
 $doctorUrl = $esDoctor ? app_url('views/doctor/dashboard.php') : app_url('views/doctor/login.php');
-$accesoUrl = app_url('views/users/login_register.php');
+// Paciente con sesión: va a su panel. Sin sesión: va al acceso.
+$reservarUrl = is_patient()
+    ? app_url('views/users/patient_dashboard.php')
+    : app_url('views/users/login_register.php');
 ?>
-<a class="skip-link" href="#contenido-principal">Saltar al contenido</a>
-<div class="hours-bar">
-    <div class="container hours-bar-inner">
-        <span>Lun a Vie 9am–7pm · Sáb 9am–1pm</span>
-    </div>
-</div>
-<header class="site-header">
-    <div class="container header-inner">
-        <a class="brand" href="<?= e(app_url('index.php')) ?>" aria-label="HappyDent, ir al inicio">
-            <img class="brand-logo" src="<?= e(app_url('assets/images/tarjeta.jpg')) ?>" alt="" width="40" height="40">
-            <span class="brand-text">Happy<strong>Dent</strong></span>
+<header>
+    <div class="hora">Lun a Vie 9am–7pm · Sáb 9am–1pm</div>
+
+    <div class="header-content">
+        <a href="<?= e(app_url('index.php')) ?>" class="logo" aria-label="HappyDent, ir al inicio">
+            <img class="logo-img" src="<?= e(app_url('assets/images/tarjeta.jpg')) ?>" alt="" width="56" height="56">
+            <h1>Happy<b>Dent</b></h1>
         </a>
 
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Abrir menú">
-            <span class="nav-toggle-open"><?= hd_icon('menu') ?></span>
-            <span class="nav-toggle-close"><?= hd_icon('close') ?></span>
+        <button type="button" id="icon-menu" aria-label="Abrir menú" aria-expanded="false">
+            <?= hd_icon('menu') ?>
         </button>
 
-        <div class="header-menu" id="primary-nav">
-            <nav class="site-nav" aria-label="Navegación principal">
-                <a href="<?= e(app_url('index.php')) ?>" <?= $inicioActivo ? 'aria-current="page"' : '' ?>>Inicio</a>
-                <a href="<?= e(app_url('views/especialidades/especialidades.php')) ?>" <?= $especialidadesActivo ? 'aria-current="page"' : '' ?>>Especialidades</a>
-                <a href="<?= e(app_url('views/nosotros/nosotros.php')) ?>" <?= $nosotrosActivo ? 'aria-current="page"' : '' ?>>Nosotros</a>
-                <a href="<?= e($doctorUrl) ?>" <?= $doctorActivo ? 'aria-current="page"' : '' ?>>Doctor</a>
+        <div class="menu">
+            <nav aria-label="Navegación principal">
+                <ul>
+                    <li class="<?= $inicioActivo ? 'menu-selected' : '' ?>">
+                        <a href="<?= e(app_url('index.php')) ?>">Inicio</a>
+                    </li>
+                    <li class="<?= $especialidadesActivo ? 'menu-selected' : '' ?>">
+                        <a href="<?= e(app_url('views/especialidades/especialidades.php')) ?>">Especialidades</a>
+                    </li>
+                    <li class="<?= $nosotrosActivo ? 'menu-selected' : '' ?>">
+                        <a href="<?= e(app_url('views/nosotros/nosotros.php')) ?>">Nosotros</a>
+                    </li>
+                    <li class="<?= $doctorActivo ? 'menu-selected' : '' ?>">
+                        <a href="<?= e($doctorUrl) ?>">Doctor</a>
+                    </li>
+                    <li>
+                        <a class="btn-reservar" href="<?= e($reservarUrl) ?>">Reservar cita</a>
+                    </li>
+                </ul>
             </nav>
-
-            <div class="header-actions">
-                <?php if ($conSesion): ?>
-                    <div class="user-menu" data-user-menu>
-                        <button class="user-menu-toggle" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="user-menu-list">
-                            <span class="user-menu-name"><?= e(($esDoctor ? 'Dr(a). ' : '') . $nombreUsuario) ?></span>
-                            <span class="user-menu-chevron" aria-hidden="true"></span>
-                        </button>
-                        <div class="user-menu-list" id="user-menu-list">
-                            <a href="<?= e($panelUrl) ?>">Mi panel</a>
-                            <a href="<?= e($logoutUrl) ?>">Cerrar sesión</a>
-                        </div>
-                    </div>
-                <?php else: ?>
-                    <a class="site-login" href="<?= e($accesoUrl) ?>">Acceder</a>
-                    <a class="btn site-cta" href="<?= e($accesoUrl) ?>">Reservar cita</a>
-                <?php endif; ?>
-            </div>
         </div>
     </div>
 </header>
+
+<script>
+(function () {
+    const cabecera = document.querySelector('.menu').closest('header');
+    const boton = document.getElementById('icon-menu');
+    const menu = document.querySelector('.menu');
+    let anterior = window.scrollY;
+
+    boton.addEventListener('click', function () {
+        const abierto = menu.classList.toggle('show-lateral');
+        boton.setAttribute('aria-expanded', abierto);
+    });
+
+    // Se oculta al bajar y reaparece al subir
+    window.addEventListener('scroll', function () {
+        const actual = Math.max(window.scrollY, 0);
+        if (Math.abs(actual - anterior) < 6) return;
+        const ocultar = actual > anterior && actual > 130 && !menu.classList.contains('show-lateral');
+        cabecera.classList.toggle('header-hidden', ocultar);
+        anterior = actual;
+    }, { passive: true });
+})();
+</script>

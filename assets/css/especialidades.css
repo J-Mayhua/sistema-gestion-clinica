@@ -1,0 +1,21 @@
+/* Solo lo propio de Especialidades */
+.esp-indice { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding-top: 32px; }
+.hd-page .esp-indice a { padding: 8px 18px; border: 1px solid rgba(255, 255, 255, .5); border-radius: 30px; color: #fff; text-decoration: none; transition: background .25s, color .25s; }
+.hd-page .esp-indice a:hover { background: #fff; color: var(--hd-oscuro); }
+
+.esp-lista { display: grid; gap: 32px; }
+.esp-item { display: grid; grid-template-columns: 1fr 1fr; scroll-margin-top: 140px; }
+.esp-item:nth-child(even) .esp-foto { order: 2; }
+.esp-foto { position: relative; min-height: 320px; }
+.esp-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.esp-texto { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 48px; }
+.esp-etiqueta { padding: 4px 14px; border-radius: 30px; background: #e8f0f8; color: var(--hd-azul); font-size: .85rem; font-weight: 700; }
+.hd-page .esp-texto h2 { margin: 16px 0 10px; font: 800 1.8rem/1.2 var(--hd-titulo); color: var(--hd-oscuro); }
+.hd-page .esp-texto p { margin: 0 0 26px; font-size: 1.08rem; color: var(--hd-texto); }
+
+@media (max-width: 800px) {
+    .esp-item { grid-template-columns: 1fr; }
+    .esp-item:nth-child(even) .esp-foto { order: 0; }
+    .esp-foto { min-height: 230px; }
+    .esp-texto { padding: 28px; }
+}

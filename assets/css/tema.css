@@ -1,0 +1,32 @@
+/* HappyDent: estilo común de todas las páginas */
+:root {
+    --hd-pagina: #0b3d72;
+    --hd-oscuro: #0b2747;
+    --hd-azul: #165a96;
+    --hd-acento: #8fcdf0;
+    --hd-blanco: #fff;
+    --hd-texto: #53677f;
+    --hd-borde: #dfe8f2;
+    --hd-radio: 16px;
+    --hd-letra: 'Source Sans 3', sans-serif;
+    --hd-titulo: 'Manrope', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body.hd-page { margin-inline: 0; margin-bottom: 0; background: var(--hd-pagina); color: var(--hd-blanco); font-family: var(--hd-letra); line-height: 1.6; }
+
+.hd-wrap { width: min(100% - 40px, 1152px); margin-inline: auto; }
+.hd-section { padding: 64px 0; }
+
+/* Encabezado de página */
+.hd-encabezado { padding: 80px 0; text-align: center; background: var(--hd-oscuro); }
+.hd-page .hd-encabezado h1 { max-width: 760px; margin: 0 auto 18px; font: 800 clamp(2rem, 4.5vw, 3.2rem)/1.15 var(--hd-titulo); letter-spacing: -.02em; color: var(--hd-blanco); }
+.hd-page .hd-encabezado p { max-width: 640px; margin: 0 auto; font-size: 1.15rem; color: #dbe9f7; }
+.hd-encabezado h1::after { content: ''; display: block; width: 64px; height: 3px; margin: 20px auto 0; border-radius: 3px; background: var(--hd-acento); }
+
+/* Tarjeta blanca */
+.hd-panel { overflow: hidden; border: 1px solid var(--hd-borde); border-radius: var(--hd-radio); background: var(--hd-blanco); color: var(--hd-texto); box-shadow: 0 18px 34px -24px rgba(11, 39, 71, .7); }
+
+/* Botón */
+.hd-page .hd-boton { display: inline-block; padding: 13px 26px; border-radius: 12px; background: var(--hd-azul); color: var(--hd-blanco); font-weight: 700; text-decoration: none; transition: background .25s, transform .25s; }
+.hd-page .hd-boton:hover { background: var(--hd-oscuro); color: var(--hd-blanco); transform: translateY(-2px); }

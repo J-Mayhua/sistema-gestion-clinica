@@ -2,6 +2,7 @@
 require_once __DIR__ . '/../../config/bootstrap.php';
 require_once __DIR__ . '/../partials/icons.php';
 ?>
+<link rel="stylesheet" href="<?= e(app_url('assets/css/pie.css')) ?>">
 <footer class="site-footer">
     <div class="container footer-grid">
         <div class="footer-brand">
@@ -9,7 +10,7 @@ require_once __DIR__ . '/../partials/icons.php';
                 <span class="brand-mark"><?= hd_icon('tooth') ?></span>
                 <span class="brand-text">Happy<strong>Dent</strong></span>
             </a>
-            <p>Clínica dental de ejemplo enfocada en prevención, tratamientos claros y reserva de citas en línea.</p>
+            <p>Clínica dental enfocada en prevención, tratamientos claros y reserva de citas en línea.</p>
         </div>
 
         <div>
