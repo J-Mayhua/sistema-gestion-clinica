@@ -129,6 +129,10 @@ function app_base_path(): string
     return $base;
 }
 
+if (!defined('BASE_URL')) {
+    define('BASE_URL', app_base_path());
+}
+
 function app_url(string $ruta = ''): string
 {
     return app_base_path() . '/' . ltrim($ruta, '/');

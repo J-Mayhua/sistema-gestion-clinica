@@ -17,11 +17,11 @@ $doctor_name = $_SESSION['doctor_name'];
     <header>
         <h1>Bienvenido, Dr. <?php echo htmlspecialchars($doctor_name); ?></h1>
         <nav>
-            <a href="add_patient.php"><i class="fas fa-user-plus"></i> Agregar Paciente</a>
+            <a href="doctor_appointments.php"><i class="fas fa-calendar-check"></i> Gestionar Citas</a>
             
              <!-- <a href="dashboard.php?action=calendar"><i class="fas fa-calendar-alt"></i> Modificar Calendario</a>-->
             <a href="../users/patient_appointments.php"><i class="fas fa-list"></i> Historia de cital del paciente</a>
-            <a href="<?= '/clinica1/controllers/DisponibilidadController.php' ?>">Gestionar Horarios</a>
+            <a href="<?= e(app_url('controllers/DisponibilidadController.php')) ?>">Gestionar Horarios</a>
             <a href="logout.php"><i class="fas fa-lis"></i> SALIR</a>
         </nav>
     </header>

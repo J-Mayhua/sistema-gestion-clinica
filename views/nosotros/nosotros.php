@@ -74,7 +74,7 @@
     <script src="../../assets/js/styles.js"></script>
 
 
-    <a href="php/cerrar_sesion.php">Cerrar sesion</a>
+    <a href="<?= e(app_url('views/users/logout.php')) ?>">Cerrar sesión</a>
 </body>
 </html>
 <?php include '../cabecera/pie.php'; ?>

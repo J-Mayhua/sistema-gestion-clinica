@@ -74,7 +74,7 @@ require_once __DIR__ . '/config/bootstrap.php'; include 'views/cabecera/cabecera
 
     <!-- Scripts -->
     <script src="assets/js/script_menu.js"></script>
-    <script src="/clinica1/assets/js/cabecera.js"></script>
+    <script src="<?= e(app_url('assets/js/cabecera.js')) ?>"></script>
    
 </body>
 </html>

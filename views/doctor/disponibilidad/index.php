@@ -10,7 +10,7 @@ $doctor_name = $_SESSION['doctor_name'];
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gestión de Mi Disponibilidad - Doctor</title>
-    <link rel="stylesheet" href="../../../clinica1/assets/css/disponibilidaddoctor.css">
+    <link rel="stylesheet" href="<?= e(app_url('assets/css/disponibilidaddoctor.css')) ?>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
         @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap");
@@ -70,12 +70,10 @@ $doctor_name = $_SESSION['doctor_name'];
     <header class="doctor-header">
         <h1>Bienvenido, Dr. <?php echo htmlspecialchars($doctor_name); ?></h1>
         <nav class="doctor-nav">
-                  <a href="../../../clinica1/views/doctor/add_patient.php"><i class="fas fa-user-plus"></i> Agregar Paciente</a>
-            
-             <!-- <a href="dashboard.php?action=calendar"><i class="fas fa-calendar-alt"></i> Modificar Calendario</a>-->
-            <a href="../../../clinica1/views/users/patient_appointments.php"><i class="fas fa-list"></i> Historia de cital del paciente</a>
-            <a href="<?= '../../../clinica1/controllers/DisponibilidadController.php' ?>">Gestionar Horarios</a>
-            <a href="../../../clinica1/views/doctor/logout.php"><i class="fas fa-lis"></i> SALIR</a>
+                  <a href="<?= e(app_url('views/doctor/doctor_appointments.php')) ?>"><i class="fas fa-list"></i> Mis Citas</a>
+            <a href="<?= e(app_url('views/users/patient_appointments.php')) ?>"><i class="fas fa-users"></i> Pacientes</a>
+            <a href="<?= e(app_url('controllers/DisponibilidadController.php')) ?>">Gestionar Horarios</a>
+            <a href="<?= e(app_url('views/doctor/logout.php')) ?>"><i class="fas fa-sign-out-alt"></i> SALIR</a>
         </nav>
         </nav>
     </header>
@@ -189,7 +187,7 @@ document.getElementById("form-horario").addEventListener("submit", function(e) {
         return;
     }
 
-    fetch("/clinica1/controllers/DisponibilidadController.php?action=guardar", {
+    fetch("<?= e(app_url('controllers/DisponibilidadController.php')) ?>?action=guardar", {
         method: "POST",
         body: formData
     })
@@ -214,7 +212,7 @@ document.getElementById("form-horario").addEventListener("submit", function(e) {
 
 // Cargar lista de horarios
 function cargarHorarios() {
-    fetch("/clinica1/controllers/DisponibilidadController.php?action=obtenerHorariosHtml")
+    fetch("<?= e(app_url('controllers/DisponibilidadController.php')) ?>?action=obtenerHorariosHtml")
         .then(res => res.text())
         .then(html => {
             document.getElementById("lista-horarios").innerHTML = html;
@@ -272,7 +270,7 @@ function cambiarEstado(disponibilidadId, nuevoEstado) {
     formData.append('estado', nuevoEstado);
     formData.append('_csrf', csrfToken);
 
-    fetch("/clinica1/controllers/DisponibilidadController.php?action=cambiarEstado", {
+    fetch("<?= e(app_url('controllers/DisponibilidadController.php')) ?>?action=cambiarEstado", {
         method: "POST",
         body: formData
     })
@@ -302,7 +300,7 @@ function eliminarHorario(disponibilidadId) {
     formData.append('disponibilidad_id', disponibilidadId);
     formData.append('_csrf', csrfToken);
 
-    fetch("/clinica1/controllers/DisponibilidadController.php?action=eliminar", {
+    fetch("<?= e(app_url('controllers/DisponibilidadController.php')) ?>?action=eliminar", {
         method: "POST",
         body: formData
     })

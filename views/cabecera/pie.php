@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Footer - HappyDent</title>
     
-    <link rel="stylesheet" href="/clinica1/assets/css/pie.css">   
+    <link rel="stylesheet" href="<?= e(app_url('assets/css/pie.css')) ?>">   
    
     <!-- Font Awesome for icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
@@ -23,11 +23,11 @@
             </div>
 
             <hr>
-            <h4>UBICANOS EN:<br>
-            Jr.Bolognesi 116-2do Piso-Pampas-Tayacaja<br>
+            <h4>UBÍCANOS EN:<br>
+            Av. Ejemplo 123 - Ciudad Demo<br>
             CONTACTOS:<br>
-            CEL: 964228100<br>
-            WATSHAPP: 964228100</h4>
+            CEL: 900 000 000<br>
+            WHATSAPP: 900 000 000</h4>
             <p class="copyright">© <span id="current-year">2025</span> HappyDent - Todos los derechos reservados</p>
         </footer>
     </div>
