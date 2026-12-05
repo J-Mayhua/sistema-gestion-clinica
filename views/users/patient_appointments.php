@@ -22,6 +22,7 @@ $appointments = $doctorController->getAppointmentsByDoctorId($doctor_id);
     <link rel="stylesheet" href="../../assets/css/doctor_styles.css">
     <link rel="stylesheet" href="../../assets/css/docestilos.css">
     <link rel="stylesheet" href="<?= e(app_url('assets/css/base.css')) ?>">
+    <link rel="stylesheet" href="<?= e(app_url('assets/css/cabecera.css')) ?>">
 </head>
 <body>
     <?php $headerVariant = 'doctor'; include __DIR__ . '/../cabecera/cabecera.php'; ?>

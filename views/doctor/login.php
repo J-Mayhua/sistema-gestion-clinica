@@ -12,6 +12,7 @@ $headerVariant = 'auth';
     <title>Acceso de doctores | HappyDent</title>
     <link rel="stylesheet" href="<?= e(app_url('assets/css/base.css')) ?>">
     <link rel="stylesheet" href="<?= e(app_url('assets/css/auth.css')) ?>">
+    <link rel="stylesheet" href="<?= e(app_url('assets/css/cabecera.css')) ?>">
 </head>
 <body>
 <?php include __DIR__ . '/../cabecera/cabecera.php'; ?>

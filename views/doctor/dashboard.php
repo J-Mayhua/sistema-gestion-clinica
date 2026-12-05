@@ -13,6 +13,7 @@ $doctor_name = $_SESSION['doctor_name'];
     <link rel="stylesheet" href="../../assets/css/docestilos.css">
     <link rel="stylesheet" href="<?= e(app_url('assets/css/base.css')) ?>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="<?= e(app_url('assets/css/cabecera.css')) ?>">
 </head>
 <body>
     <?php $headerVariant = 'doctor'; include __DIR__ . '/../cabecera/cabecera.php'; ?>

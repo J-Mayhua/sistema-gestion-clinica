@@ -16,6 +16,7 @@ $appointments = $userController->getPatientAppointmentsByIdd($_SESSION['usuario_
     <title>Mis citas | HappyDent</title>
     <link rel="stylesheet" href="<?= e(app_url('assets/css/base.css')) ?>">
     <link rel="stylesheet" href="<?= e(app_url('assets/css/patient.css')) ?>">
+    <link rel="stylesheet" href="<?= e(app_url('assets/css/cabecera.css')) ?>">
 </head>
 <body>
 <?php $headerVariant = 'patient'; include __DIR__ . '/../cabecera/cabecera.php'; ?>

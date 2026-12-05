@@ -135,11 +135,10 @@ if (app_is_post()) {
             margin-bottom: 15px;
         }
     </style>
+    <link rel="stylesheet" href="<?= e(app_url('assets/css/cabecera.css')) ?>">
 </head>
 <body>
-    <header>
-        <h1>Editar Cita</h1>
-    </header>
+    <?php $headerVariant = is_doctor() ? 'doctor' : 'patient'; include __DIR__ . '/../cabecera/cabecera.php'; ?>
     <main>
         <?php if (isset($error)): ?>
             <p class="error"><?php echo htmlspecialchars($error); ?></p>
@@ -169,5 +168,6 @@ if (app_is_post()) {
             </div>
         </form>
     </main>
+    <?php include __DIR__ . '/../cabecera/pie.php'; ?>
 </body>
 </html>

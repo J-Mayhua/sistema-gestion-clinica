@@ -381,8 +381,10 @@ $horarios = $disponibilidadModel->getDisponiblesParaPacientes();
             }
         }
     </style>
+    <link rel="stylesheet" href="<?= e(app_url('assets/css/cabecera.css')) ?>">
 </head>
 <body>
+<?php include __DIR__ . '/../../cabecera/cabecera.php'; ?>
     <div class="container">
         <div class="header">
             <div class="header-content">
@@ -565,5 +567,6 @@ $horarios = $disponibilidadModel->getDisponiblesParaPacientes();
             btnFiltrar.parentNode.appendChild(btnLimpiar);
         });
     </script>
+<?php include __DIR__ . '/../../cabecera/pie.php'; ?>
 </body>
 </html>

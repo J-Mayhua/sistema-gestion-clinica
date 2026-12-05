@@ -65,10 +65,11 @@ $doctor_name = $_SESSION['doctor_name'];
             padding: 0;
         }
     </style>
+    <link rel="stylesheet" href="<?= e(app_url('assets/css/cabecera.css')) ?>">
 </head>
 <body>
     <!-- Header del Doctor -->
-    <?php $headerVariant = 'doctor'; include __DIR__ . '/../cabecera/cabecera.php'; ?>
+    <?php $headerVariant = 'doctor'; include __DIR__ . '/../../cabecera/cabecera.php'; ?>
 
     <!-- Contenido de Disponibilidad -->
     <div class="container">
@@ -318,6 +319,6 @@ window.onload = function() {
     cargarHorarios();
 };
     </script>
-    <?php include __DIR__ . '/../cabecera/pie.php'; ?>
+    <?php include __DIR__ . '/../../cabecera/pie.php'; ?>
 </body>
 </html>
