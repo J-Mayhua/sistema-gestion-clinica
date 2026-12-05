@@ -2,11 +2,10 @@
   "functions": {
     "api/index.php": {
       "runtime": "vercel-php@0.7.4",
-      "includeFiles": "{config,models,controllers,views,public,autoload.php,index.php,ca.pem}/**"
+      "includeFiles": "{config,models,controllers,views,public,assets,autoload.php,index.php,ca.pem}/**"
     }
   },
   "routes": [
-    { "src": "/assets/(.*)", "dest": "/assets/$1" },
     { "src": "/(.*)", "dest": "/api/index.php" }
   ]
 }
