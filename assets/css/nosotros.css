@@ -1,4 +1,4 @@
-.about-header {
+﻿.about-header {
     padding: 48px 0 32px;
     border-bottom: 1px solid var(--border);
 }
@@ -35,6 +35,11 @@
     line-height: 1.65;
 }
 
+.about-intro > *,
+.about-pillars > * {
+    min-width: 0;
+}
+
 .about-intro {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -63,6 +68,7 @@
 }
 
 .about-figure {
+    width: 100%;
     margin: 0;
     overflow: hidden;
     aspect-ratio: 4 / 3;
@@ -237,7 +243,7 @@
 @media (max-width: 900px) {
     .about-intro,
     .about-pillars {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .about-pillar {
@@ -290,3 +296,4 @@
         width: 100%;
     }
 }
+
